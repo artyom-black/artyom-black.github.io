@@ -14,8 +14,8 @@
     "Quiz: pick the right reading of a real Japanese word",
     "Build from radicals: put together kanji made of the 214 official radicals, like 人 + 木 = 休",
     "Drawing: watch the stroke order, then write the kanji with your finger, every stroke checked",
-    "Each method has its own smart reviews, right before you'd forget",
-    "N5 is free with every feature, and the first 10 kanji of every other level are free to try"
+    "Each method has its own smart reviews (FSRS), right before you'd forget",
+    "A personal plan from your level and daily goal, and a free trial to try everything"
   ],
   "chips": [
     "2,200 kanji",
@@ -28,7 +28,11 @@
     "Smart reviews",
     "Pronunciation audio",
     "Mistake practice",
-    "Lock Screen Kanji"
+    "Hiragana & katakana",
+    "Lock Screen Kanji",
+    "Free trial"
   ],
-  "oldIds": ["kanji"]
+  "oldIds": [
+    "kanji"
+  ]
 }

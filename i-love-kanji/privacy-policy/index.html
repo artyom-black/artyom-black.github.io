@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" />
   <meta name="color-scheme" content="only light" />
-  <meta name="description" content="How the I Love Kanji app handles your information: what stays on your phone, analytics, purchases and your choices." />
+  <meta name="description" content="How the I Love Kanji app handles your information: what stays on your phone, your first-launch answers, analytics, rewarded ads, subscriptions and your choices." />
   <title>I Love Kanji — Privacy Policy</title>
   <link rel="icon" href="../assets/icon.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,7 +54,7 @@
           <li><a href="#contact"><span class="n">21</span><span>Contact us</span></a></li>
         </ol>
       </nav>
-      <p class="side-foot">Last updated November 15, 2026</p>
+      <p class="side-foot">Last updated November 28, 2026</p>
     </aside>
 
     <main>
@@ -63,7 +63,7 @@
           <img class="app-icon" src="../assets/icon.webp" alt="I Love Kanji app icon" width="84" height="84" />
           <div>
             <h1 id="docTitle">Privacy Policy</h1>
-            <p class="dates">Updated November 15, 2026</p>
+            <p class="dates">Updated November 28, 2026</p>
           </div>
         </header>
 
@@ -76,12 +76,13 @@
           <h2 id="glance">The short version</h2>
           <ul>
             <li>No account and no sign-up.</li>
-            <li>Free learners see a few ads from Google AdMob: at most two full-screen ads a day once they've learned 15 kanji in any study method, and rewarded ads they can choose to watch from the start. Premium has no ads.</li>
+            <li>The only ads are two optional rewarded ads from Google AdMob on the streak card (+1 freeze and Light it again). They load only when you tap them. There are no full-screen ads.</li>
+            <li>Your answers to the four first-launch questions (age range, starting level, how many kanji you know, new kanji a day) set up your study plan on your phone. Each answer is also counted in Firebase Analytics, without your name or birth date.</li>
             <li>Your progress, settings and lock screen photo are saved on your phone.</li>
             <li>What you draw in the Drawing method and in Kana practice is checked on your phone while you write and isn't saved or sent anywhere.</li>
             <li>If Android backup is on, your phone copies that data into your own Google account backup so you can get it back on a new phone.</li>
             <li>We use Google Firebase Analytics to see how the app is used. It never receives your drawings or your photos.</li>
-            <li>Payments for Monthly, Yearly and Lifetime are handled by Google Play. We never see your card details.</li>
+            <li>The app is used with a Monthly or Yearly subscription (each can start with a free trial) or a one-time Lifetime purchase, all handled by Google Play. We never see your card details.</li>
             <li>We don't sell your information, and we never see your drawings, photos or answers.</li>
           </ul>
         </section>
@@ -106,9 +107,15 @@
             <tbody>
               <tr>
                 <td>Learning progress</td>
-                <td>Kanji you've learned and the review schedule for each study method (Flashcards, Quiz, Build from radicals and Drawing), how far each method is in the lessons, mistakes, daily goal and level, the free kanji you've tried in N4–N1, streak, best streak, streak freezes and streak saves, which levels you've finished (so each is celebrated only once), when full-screen ads started for you, and the days a full-screen ad or the purchase page was last shown (so each happens at most once a day)</td>
+                <td>Kanji you've learned and the review schedule for each study method (Flashcards, Quiz, Build from radicals and Drawing), how far each method is in the lessons, mistakes, daily goal and level, streak, best streak, streak freezes and streak saves, which levels you've finished (so each is celebrated only once), and when the "Light it again" offer was shown and used</td>
                 <td>To run your lessons, reviews and streak</td>
                 <td>On your phone, and in your Android backup if it's on</td>
+              </tr>
+              <tr>
+                <td>First-launch answers</td>
+                <td>Your answers to the four first-launch questions: age range (13–17, 18–24, 25–34, 35–44 or 45 or older), starting level (N5–N1), roughly how many kanji you already know, and how many new kanji a day you want; and whether you've seen every first-launch step</td>
+                <td>To set your starting level and daily goal, and to open the purchase page straight away next time if you've already seen every step. The answers are also counted in analytics (section 5)</td>
+                <td>On your phone, and in your Android backup if it's on. Kept when you reset your progress</td>
               </tr>
               <tr>
                 <td>Drawing practice</td>
@@ -137,7 +144,7 @@
               <tr>
                 <td>Purchases</td>
                 <td>Which plan you have (Monthly, Yearly or Lifetime), purchase status, the Google-signed receipt and purchase token</td>
-                <td>To unlock N4–N1, check that a subscription is still active, and restore purchases</td>
+                <td>To open the app, check that a subscription (or its free trial) is still active, and restore purchases</td>
                 <td>Google Play, and a copy of the receipt on your phone</td>
               </tr>
               <tr>
@@ -147,9 +154,9 @@
                 <td>Google Firebase Analytics</td>
               </tr>
               <tr>
-                <td>Ads information (free learners)</td>
+                <td>Ads information (only after you tap a rewarded ad)</td>
                 <td>The Android Advertising ID, IP address and rough location, phone and app information, your consent choice where the law asks for one, and how you interact with ads (shown, tapped, watched to the end)</td>
-                <td>To show ads, give rewards for rewarded ads, count views and prevent fraud</td>
+                <td>To show the rewarded ad you asked for, give its reward, count views and prevent fraud</td>
                 <td>Google AdMob (see section 6)</td>
               </tr>
             </tbody>
@@ -198,9 +205,10 @@
         <p>The app sends events like these:</p>
         <ul>
           <li><strong>Learning:</strong> starting or finishing a JLPT level, N5 milestones, opening Flashcards, Quiz, Build from radicals or Drawing (and the first time you try each one), finishing a lesson with one of them, opening one method's reviews, finishing every kanji in a level (and the celebration screen for it) and moving on to the next one, opening Kana practice, writing your first kana, and having written every hiragana or every katakana at least once. These events say which method you used, never what you drew or answered.</li>
+          <li><strong>First launch:</strong> starting and finishing the first-launch steps, skipping the "how it works" slides, and one event for each answer, sent once: your age range (for example "age_25_34"), your starting level, roughly how many kanji you already know, and your daily goal. They don't include your name, birth date or anything that identifies you directly.</li>
           <li><strong>Reminders:</strong> your answer to Android's notification permission, the "turn on reminders" screen being shown and your answer, and turning the reminder switch on or off.</li>
-          <li><strong>Purchases:</strong> opening the purchase page (yourself, or the app opening it once a day after practice, see section 7), starting, cancelling or failing a checkout, a completed purchase or free trial (with the plan), and restored purchases.</li>
-          <li><strong>Ads and streak:</strong> a full-screen or rewarded ad being shown (and whether a full-screen ad came after study or after reviews), counted or watched to the end, a reward given (+1 freeze or a streak brought back), a Premium learner using a monthly freeze or streak save, tapping a rewarded-ad button, and tapping "No ads".</li>
+          <li><strong>Purchases:</strong> opening the purchase page (yourself, or the app opening it after the first-launch steps or when you don't have an active plan, see section 7), starting, cancelling or failing a checkout, a completed purchase or free trial (with the plan), and restored purchases.</li>
+          <li><strong>Ads and streak:</strong> tapping a rewarded-ad button, the rewarded ad being shown and watched to the end, and the reward given (+1 freeze or a streak brought back).</li>
           <li><strong>Other:</strong> the update pop-up, your answer and whether the update finished downloading and installing, the app asking Google Play to show its rating card (Google doesn't tell us whether it was shown or whether you rated), tapping "Rate I Love Kanji" in Settings, setting Lock Screen Kanji, and resetting your progress.</li>
         </ul>
         <p>
@@ -222,14 +230,18 @@
 
         <h2 class="sec" id="ads"><span class="n">6.</span><span>Ads (Google AdMob)</span></h2>
         <p>
-          The app shows ads from <strong>Google AdMob</strong> to free learners. Full-screen ads start once they've learned 15 kanji in any study method; rewarded ads can be watched from the start.
-          <strong>Premium</strong> (Monthly, Yearly or Lifetime) has no ads. There are two kinds:
+          The app has no full-screen ads and no ads in lessons, reviews, mistake practice or Kana practice. The only ads
+          are two <strong>optional rewarded ads</strong> from <strong>Google AdMob</strong> on the Home streak card, the same for everyone:
         </p>
         <ul>
-          <li><strong>At most two full-screen ads a day</strong>: one after the first finished study method of the day (before the streak screen) and one after the first finished review session of the day. The ad starts loading when the method or review opens and is only shown if it has loaded in time. There are no ads in mistake practice or Kana practice.</li>
-          <li><strong>Optional rewarded ads</strong> on the streak card: watch one to get <strong>+1 freeze</strong>, or to
-            bring a lost streak back with <strong>Light it again</strong>. The ad is only requested from Google when you tap the button. You only get the reward if Google reports that the ad was watched to the end.</li>
+          <li><strong>+1 freeze</strong>, offered when your streak is alive and no freeze is left; and</li>
+          <li><strong>Light it again</strong>, offered for up to 3 days after a streak breaks, to bring it back.</li>
         </ul>
+        <p>
+          Nothing about ads starts when you open the app. The AdMob SDK (and, where the law asks for it, Google's consent
+          message) starts the first time you tap one of these buttons, and an ad is only requested from Google when you tap.
+          You only get the reward if Google reports that the ad was watched to the end.
+        </p>
         <p>
           Ads are only requested when your phone is online. To check this, the app contacts Google's connection-check address
           (connectivitycheck.gstatic.com). That check sends nothing about you except normal connection details such as your IP address. When an ad loads, Google AdMob and the advertising
@@ -252,15 +264,17 @@
 
         <h2 class="sec" id="purchases"><span class="n">7.</span><span>Purchases and subscriptions</span></h2>
         <p>
-          N5 is free, and the first 10 kanji of N4, N3, N2 and N1 are free to try. The rest of N4 to N1 unlocks with a <strong>Monthly</strong> or <strong>Yearly</strong> subscription
-          (Yearly may include a free trial) or a one-time <strong>Lifetime</strong> purchase. All payments go through
+          The app is used with a <strong>Monthly</strong> or <strong>Yearly</strong> subscription, each of which can start with a free trial
+          (for example 3 days for Monthly and 7 days for Yearly, as Google Play offers them to you), or a one-time <strong>Lifetime</strong> purchase.
+          There is no free version: after the first-launch steps, and whenever you don't have an active plan, the app shows the purchase page.
+          All payments go through
           <strong>Google Play Billing</strong>. Google handles the payment, and we never receive your card or bank details.
         </p>
         <p>
           Google Play tells the app which plan you have and gives it a signed receipt, which the app checks on your phone
           and saves so paid levels work offline. Each time the app opens with an internet connection, it asks Google Play
-          whether your subscription is still active. Prices, sales and free trials shown in the app come from Google Play. Once you've learned all of N5, a free learner may see the purchase page open by itself after finishing a review or mistake practice, at most once a day (on that occasion instead of a full-screen ad); closing it costs nothing and nothing is bought without your confirmation in Google Play. Premium also
-          removes ads and gives 3 streak freezes and 1 streak save every month.
+          whether your subscription is still active. Prices, sales and free trials shown in the app come from Google Play.
+          Nothing is bought, and no free trial starts, without your confirmation in Google Play.
         </p>
 
         <h2 class="sec" id="google-play"><span class="n">8.</span><span>App updates and ratings</span></h2>
@@ -268,7 +282,7 @@
           The app uses Google Play to check whether a newer version is available. If you agree in Google Play's update
           dialog, the update downloads, installs and restarts the app by itself (in the background, or the next time you open the app).
           It may also ask Google Play to show its rating card at a few milestones (streak days 3, 7, 15, 30, 60, 100 and 365,
-          or finishing a level), at most once every 32 days, and never on a day a full-screen ad is shown. Google decides
+          or finishing a level), at most once every 32 days. Google decides
           whether the card actually appears. Settings → Rate I Love Kanji opens the app's Google Play page. These are run by Google.
           We don't get your Google account details from them, and Google doesn't tell us whether you left a rating.
         </p>
@@ -294,7 +308,8 @@
           <li>to run lessons in Flashcards, Quiz, Build from radicals and Drawing, reviews, streaks, audio, reminders, Lock Screen Kanji and Kana practice;</li>
           <li>to remember your settings and progress;</li>
           <li>to process, check and restore purchases and subscriptions through Google Play;</li>
-          <li>to show ads to free learners and give rewards for rewarded ads;</li>
+          <li>to set your starting level and daily goal from your first-launch answers;</li>
+          <li>to show the rewarded ads you choose to watch and give their rewards;</li>
           <li>to understand how the app is used and improve it;</li>
           <li>to find and fix bugs, misuse and security problems;</li>
           <li>to answer your messages; and</li>
@@ -305,15 +320,15 @@
         <p>Where the law asks for a legal reason to use personal information (for example in the EU and UK), we rely on:</p>
         <ul>
           <li><strong>contract</strong>, to provide the app and anything you buy;</li>
-          <li><strong>legitimate interests</strong>, to understand how the app is used, fix problems and improve it, and to show non-personalised ads that keep the free version free, without overriding your rights;</li>
+          <li><strong>legitimate interests</strong>, to understand how the app is used, fix problems and improve it, and to show the non-personalised rewarded ads you choose to watch, without overriding your rights;</li>
           <li><strong>consent</strong>, for notifications and, where the law requires it, for personalised ads, which you can take back any time; and</li>
           <li><strong>legal obligations</strong>, when the law requires it.</li>
         </ul>
 
         <h2 class="sec" id="sharing"><span class="n">13.</span><span>Who we share it with</span></h2>
         <p>
-          We <strong>don't sell</strong> your personal information for money. For free learners, Google AdMob and its
-          advertising partners receive the ads information in section 6 to show ads. Some US state laws call this "sharing"
+          We <strong>don't sell</strong> your personal information for money. When you tap a rewarded ad, Google AdMob and its
+          advertising partners receive the ads information in section 6 to show it. Some US state laws call this "sharing"
           for targeted advertising; you can opt out with the ad settings on your phone (section 6) or by messaging us.
           Information is handled by these service providers:
         </p>
@@ -327,11 +342,11 @@
 
         <h2 class="sec" id="keeping-deleting"><span class="n">14.</span><span>How long we keep it and how to delete it</span></h2>
         <ul>
-          <li><strong>Start over:</strong> Settings → Reset progress deletes your learned kanji, reviews for every method, mistakes and streak. Your purchase and your Kana practice marks stay.</li>
+          <li><strong>Start over:</strong> Settings → Reset progress deletes your learned kanji, reviews for every method, mistakes and streak. Your purchase, your first-launch answers and your Kana practice marks stay.</li>
           <li><strong>Delete everything on your phone:</strong> clear the app's storage or uninstall the app.</li>
           <li><strong>Android backup:</strong> delete it or turn it off in your phone's backup settings or your Google account.</li>
           <li><strong>Analytics:</strong> event data linked to the app instance ID is kept by Firebase for the period set in our Firebase settings, never longer than 14 months; after that only totals without any ID remain. Uninstalling resets the app instance ID, and you can reset your Advertising ID in your phone's settings.</li>
-          <li><strong>Ads:</strong> kept by Google AdMob under Google's own retention rules (see Google's links in section 6). Buying Premium stops ads.</li>
+          <li><strong>Ads:</strong> kept by Google AdMob under Google's own retention rules (see Google's links in section 6). If you never tap a rewarded ad, the app never starts AdMob.</li>
           <li><strong>Support messages:</strong> kept as long as needed to answer you and keep a record of the conversation, then deleted. Ask us any time to delete them sooner.</li>
           <li><strong>Subscriptions:</strong> cancel any time in Google Play → Payments &amp; subscriptions, or in the app under Settings → Manage subscription.</li>
         </ul>
@@ -373,7 +388,8 @@
         <h2 class="sec" id="children"><span class="n">18.</span><span>Children</span></h2>
         <p>
           The app isn't made for children under 13. It doesn't ask for a name, email or account, and we don't knowingly
-          collect personal information from children under 13 (or the minimum age in your country). If you're a parent
+          collect personal information from children under 13 (or the minimum age in your country). The first-launch age
+          question only offers age ranges from 13 up. If you're a parent
           and think your child sent us personal information, message us and we'll take care of it.
         </p>
 
