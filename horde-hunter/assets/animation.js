@@ -1,7 +1,7 @@
 /* Tunnel Ride: digging-ground background + drill launch opening with rock chunks and a screen shake.
    Styles are in animation.css next to this file. */
 (() => {
-  Site.register("tunnel-ride", {
+  Site.register("horde-hunter", {
     world: () => `<div class="pw tr-world"><div class="tr-dig"></div></div>`,
     opening: (app) => {
       let chunks = "";

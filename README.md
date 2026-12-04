@@ -14,7 +14,7 @@ template/            blank app folder for new apps
 
 i-love-kanji/
 tintora-sort/
-tunnel-ride/
+horde-hunter/
 ```
 
 Every app folder has the same layout:
@@ -60,7 +60,7 @@ To hide an app, remove it from `apps.json`. To reorder apps, reorder the list.
 | `icon`, `poster`, `video` | | File names in `assets/` |
 | `facts` | no | List shown as "How it plays" |
 | `chips` | no | Short tags shown as "Inside" |
-| `gallery` | no | Images with names (see `tunnel-ride/assets/info.json`) |
+| `gallery` | no | Images with names (see `horde-hunter/assets/info.json`) |
 | `privacy`, `terms` | no | `false` hides that link |
 | `oldIds` | no | Old short names that should still open the app |
 
