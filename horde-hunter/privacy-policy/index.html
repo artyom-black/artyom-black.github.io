@@ -1,595 +1,393 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Privacy Policy for this app. The other document is at ../terms-of-service/ -->
+  <!-- Privacy Policy for Horde Hunter. The other document is at ../terms-of-service/
+       Styles and scripts for both pages: ../assets/legal.css and ../assets/legal.js -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Privacy Policy and Terms of Service for Tunnel Ride, including internet connectivity checks, gameplay data, ownership, and third-party services." />
-  <title>Tunnel Ride — Privacy Policy</title>
-  <style>
-    :root {
-      --bg: #f4f4f2;
-      --panel: #ffffff;
-      --panel-soft: #fafaf9;
-      --text: #111111;
-      --muted: #666666;
-      --line: #dfdfdb;
-      --line-strong: #cfcfca;
-      --shadow: 0 16px 40px rgba(0, 0, 0, 0.05);
-      --radius-xl: 28px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(0,0,0,0.04), transparent 24%),
-        radial-gradient(circle at bottom right, rgba(0,0,0,0.03), transparent 22%),
-        var(--bg);
-      line-height: 1.7;
-    }
-
-    a { color: inherit; }
-
-    .page {
-      width: min(1100px, 100%);
-      margin: 0 auto;
-      padding: 28px 20px 72px;
-    }
-
-    .hero {
-      background: linear-gradient(180deg, #ffffff, #fbfbfa);
-      border: 1px solid rgba(17, 17, 17, 0.08);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow);
-      padding: 34px;
-      margin-bottom: 24px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 8px 14px;
-      border: 1px solid rgba(17,17,17,0.10);
-      border-radius: 999px;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: rgba(255,255,255,0.85);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
-      gap: 22px;
-      align-items: stretch;
-      margin-top: 18px;
-    }
-
-    .hero-title {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      min-height: 208px;
-      text-align: left;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .hero-title-inner {
-      width: 100%;
-      margin: auto 0;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2.6rem, 6vw, 4.8rem);
-      line-height: 0.98;
-      letter-spacing: -0.05em;
-    }
-
-    .lead {
-      max-width: 720px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .summary {
-      display: grid;
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--panel-soft);
-      border: 1px solid rgba(17,17,17,0.08);
-      border-radius: var(--radius-lg);
-      padding: 18px 18px 16px;
-    }
-
-    .triple {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .value {
-      font-size: 1rem;
-      word-break: break-word;
-    }
-
-    .contact-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: flex-start;
-      min-height: 42px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 1px solid #111111;
-      background: #111111;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .button:hover {
-      transform: translateY(-1px);
-      opacity: 0.96;
-    }
-
-    .button,
-    .email {
-      cursor: pointer;
-      position: relative;
-      z-index: 2;
-      pointer-events: auto;
-    }
-
-    .contact-card,
-    .contact-box {
-      position: relative;
-      z-index: 1;
-    }
-
-    .switcher {
-      width: 100%;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-
-    .switcher .toggle {
-      appearance: none;
-      border: 1px solid rgba(17,17,17,0.12);
-      background: #ffffff;
-      color: var(--text);
-      border-radius: 999px;
-      min-height: 42px;
-      padding: 0 16px;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .switcher .toggle:hover {
-      transform: translateY(-1px);
-      background: #f7f7f6;
-    }
-
-    .switcher .toggle.active {
-      background: #111111;
-      color: #ffffff;
-      border-color: #111111;
-    }
-
-    .main {
-      display: grid;
-      grid-template-columns: 270px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    .toc,
-    .content {
-      background: var(--panel);
-      border: 1px solid rgba(17,17,17,0.08);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow);
-    }
-
-    .toc {
-      position: sticky;
-      top: 20px;
-      padding: 20px;
-    }
-
-    .toc h2 {
-      margin: 0 0 12px;
-      font-size: 0.92rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .toc a {
-      display: block;
-      text-decoration: none;
-      padding: 10px 12px;
-      border-radius: 12px;
-      color: var(--text);
-      border: 1px solid transparent;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .toc a:hover {
-      background: #f7f7f6;
-      border-color: rgba(17,17,17,0.08);
-      transform: translateX(2px);
-    }
-
-    .content {
-      overflow: hidden;
-    }
-
-    section {
-      padding: 28px 34px;
-      border-top: 1px solid var(--line);
-    }
-
-    section:first-child {
-      border-top: none;
-    }
-
-    section h2 {
-      margin: 0 0 12px;
-      font-size: 1.45rem;
-      letter-spacing: -0.03em;
-    }
-
-    p {
-      margin: 0 0 12px;
-    }
-
-    ul {
-      margin: 10px 0 0;
-      padding-left: 22px;
-    }
-
-    li {
-      margin: 8px 0;
-    }
-
-    .note {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: #f8f8f7;
-      color: #1f1f1f;
-    }
-
-    .contact-box {
-      margin-top: 10px;
-      padding: 18px;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-lg);
-      background: #fbfbfa;
-    }
-
-    .email {
-      display: inline-block;
-      margin-top: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(17,17,17,0.22);
-    }
-
-    .footer {
-      margin-top: 18px;
-      text-align: left;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .doc-view {
-      display: none;
-    }
-
-    .doc-view.active {
-      display: contents;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid,
-      .main {
-        grid-template-columns: 1fr;
-      }
-
-      .toc {
-        position: static;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .page {
-        padding-left: 14px;
-        padding-right: 14px;
-      }
-
-      .hero,
-      .toc,
-      .content {
-        border-radius: 22px;
-      }
-
-      .hero {
-        padding: 22px;
-      }
-
-      .triple {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      section {
-        padding: 22px;
-      }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="description" content="How the Horde Hunter game handles your information: what stays on your phone, analytics, ads, in-app purchases and your choices." />
+  <title>Horde Hunter — Privacy Policy</title>
+  <link rel="icon" href="../assets/icon.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;family=Montserrat:wght@700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../assets/legal.css?v=1" />
 </head>
-<body>
-  <div class="page">
-    <header class="hero">
-      <span class="eyebrow" id="hero-eyebrow">Tunnel Ride • Privacy Policy</span>
-      <div class="hero-grid">
-        <div class="hero-title">
-          <div class="hero-title-inner">
-            <h1 id="hero-heading">Privacy Policy</h1>
-            <p class="lead" id="hero-lead">This page contains the Privacy Policy and Terms of Service for Tunnel Ride. Use the buttons below to switch between them.</p>
+<body data-doc="privacy">
+  <header class="topbar">
+    <a class="brand" href="../"><img src="../assets/icon.webp" alt="" width="32" height="32" />Horde Hunter</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Sections</button>
+  </header>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="shell">
+    <aside class="side" id="side" aria-label="Legal documents and sections">
+      <a class="brand" href="../"><img src="../assets/icon.webp" alt="" width="40" height="40" />Horde Hunter</a>
+      <nav class="switch" aria-label="Legal documents">
+        <a href="../privacy-policy/" aria-current="page">Privacy Policy</a>
+        <a href="../terms-of-service/">Terms of Service</a>
+      </nav>
+      <nav aria-label="Sections of the Privacy Policy">
+        <ol class="toc">
+          <li><a href="#scope"><span class="n">1</span><span>Who we are and what this covers</span></a></li>
+          <li><a href="#what-we-collect"><span class="n">2</span><span>What the game handles</span></a></li>
+          <li><a href="#on-your-phone"><span class="n">3</span><span>What stays on your phone</span></a></li>
+          <li><a href="#analytics"><span class="n">4</span><span>Firebase Analytics</span></a></li>
+          <li><a href="#ads"><span class="n">5</span><span>Ads (Google AdMob)</span></a></li>
+          <li><a href="#purchases"><span class="n">6</span><span>In-app purchases</span></a></li>
+          <li><a href="#google-play"><span class="n">7</span><span>App updates and ratings</span></a></li>
+          <li><a href="#phone-features"><span class="n">8</span><span>Phone features</span></a></li>
+          <li><a href="#not-collected"><span class="n">9</span><span>What we don't collect</span></a></li>
+          <li><a href="#how-we-use"><span class="n">10</span><span>How we use information</span></a></li>
+          <li><a href="#legal-bases"><span class="n">11</span><span>Legal bases</span></a></li>
+          <li><a href="#sharing"><span class="n">12</span><span>Who we share it with</span></a></li>
+          <li><a href="#keeping-deleting"><span class="n">13</span><span>How long we keep it and how to delete it</span></a></li>
+          <li><a href="#your-rights"><span class="n">14</span><span>Your rights</span></a></li>
+          <li><a href="#security"><span class="n">15</span><span>Security</span></a></li>
+          <li><a href="#international"><span class="n">16</span><span>International transfers</span></a></li>
+          <li><a href="#children"><span class="n">17</span><span>Children</span></a></li>
+          <li><a href="#other-sites"><span class="n">18</span><span>Links to other sites</span></a></li>
+          <li><a href="#changes"><span class="n">19</span><span>Changes to this policy</span></a></li>
+          <li><a href="#contact"><span class="n">20</span><span>Contact us</span></a></li>
+        </ol>
+      </nav>
+      <p class="side-foot">Last updated December 5, 2026</p>
+    </aside>
+
+    <main>
+      <article class="doc" id="privacy-policy" aria-labelledby="docTitle">
+        <header class="doc-head">
+          <img class="app-icon" src="../assets/icon.webp" alt="Horde Hunter app icon" width="84" height="84" />
+          <div>
+            <h1 id="docTitle">Privacy Policy</h1>
+            <p class="dates">Updated December 5, 2026</p>
           </div>
-          <div class="switcher" aria-label="Legal document switcher">
-            <button class="toggle active" id="privacy-toggle" type="button" data-doc="privacy">Privacy Policy</button>
-            <button class="toggle" id="terms-toggle" type="button" data-doc="terms">Terms of Service</button>
-          </div>
+        </header>
+
+        <p class="intro">
+          This policy explains what information the <strong>Horde Hunter</strong> game for Android (the "game")
+          and this website handle, why, and what you can do about it. "We" and "us" means the developer of Horde Hunter.
+        </p>
+
+        <section class="glance" aria-labelledby="glance">
+          <h2 id="glance">The short version</h2>
+          <ul>
+            <li>No account and no sign-up. We never ask for your name, email or phone number in the game.</li>
+            <li>Your progress, coins, gems, unlocked items and settings are saved on your phone.</li>
+            <li>We use Google Firebase Analytics to see how the game is played (for example which chapters players start and finish), so we can balance and improve it.</li>
+            <li>The game shows ads from Google AdMob: optional reward videos you choose to watch, and full-screen ads between some matches. The "No Ads" purchase removes the ads between matches.</li>
+            <li>The game is free to play. Optional purchases (heroes, weapons, pets, packs, gems, coins and No Ads) are handled by Google Play. We never see your card details.</li>
+            <li>We don't sell your personal information.</li>
+          </ul>
+        </section>
+
+        <h2 class="sec" id="scope"><span class="n">1.</span><span>Who we are and what this covers</span></h2>
+        <p>
+          Horde Hunter is made and published on Google Play by <strong>artyom black (Artyom Sarkisyan), Grigor Lusavorich 10, Noyakert 0613, Armenia</strong>.
+          We are responsible for (the "controller" of) the personal information described here. Contact:
+          <a href="mailto:support.artyomblack@gmail.com">support.artyomblack@gmail.com</a>.
+        </p>
+        <p>
+          This policy applies to the game and to this website. It doesn't cover how Google, your phone maker,
+          or other companies handle information under their own policies.
+        </p>
+
+        <h2 class="sec" id="what-we-collect"><span class="n">2.</span><span>What the game handles</span></h2>
+        <div class="table">
+          <table>
+            <thead>
+              <tr><th scope="col">Type</th><th scope="col">What it includes</th><th scope="col">Why</th><th scope="col">Where it's kept</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Game progress</td>
+                <td>Chapters unlocked, best times, rank and experience, coins, gems, skulls, unlocked and equipped heroes, weapons and pets, their levels, missions, daily reward and Lucky Spin status, item trials, and match counts</td>
+                <td>To run the game and keep your progress</td>
+                <td>Only on your phone</td>
+              </tr>
+              <tr>
+                <td>Settings</td>
+                <td>Music, sound and vibration switches, graphics quality, whether you've finished the tutorial, accepted these documents, rated the game, or chosen "Later" on an update</td>
+                <td>To remember your choices</td>
+                <td>Only on your phone</td>
+              </tr>
+              <tr>
+                <td>Purchases</td>
+                <td>Which products you bought, purchase status and the purchase token from Google Play</td>
+                <td>To give you what you bought and restore one-time unlocks on a new install</td>
+                <td>Google Play, and a record on your phone</td>
+              </tr>
+              <tr>
+                <td>Gameplay and device information</td>
+                <td>Game events (listed in section 4), sessions, game version, phone model, Android version, an app instance ID, the Android Advertising ID, and rough location (like country or city) worked out from your IP address</td>
+                <td>To understand how the game is played, balance difficulty and fix problems</td>
+                <td>Google Firebase Analytics</td>
+              </tr>
+              <tr>
+                <td>Ads information</td>
+                <td>The Android Advertising ID, IP address and rough location, phone and app information, your consent choice where the law asks for one, and how you interact with ads (shown, tapped, watched to the end)</td>
+                <td>To show ads, give rewards for reward videos, count views and prevent fraud</td>
+                <td>Google AdMob (see section 5)</td>
+              </tr>
+              <tr>
+                <td>Support messages</td>
+                <td>Your email address and the message you send us through the chat on this website or by email</td>
+                <td>To answer you</td>
+                <td>Our support email inbox</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <div class="summary">
-          <div class="triple">
-            <div class="card">
-              <span class="label">App</span>
-              <div class="value">Tunnel Ride</div>
-            </div>
-            <div class="card">
-              <span class="label">Effective date</span>
-              <div class="value" id="effective-date">March 30, 2026</div>
-            </div>
-          </div>
+        <h2 class="sec" id="on-your-phone"><span class="n">3.</span><span>What stays on your phone</span></h2>
+        <p>
+          Your game progress and settings are saved in the game's private storage on your phone. We don't run a server
+          that stores your progress, and we can't see it.
+        </p>
+        <p>
+          The game doesn't use Android backup or a cloud save. If you uninstall the game or clear its data, your progress,
+          coins, gems and levels are deleted and can't be brought back by us. One-time purchases (heroes, weapons, pets,
+          packs and No Ads) are restored by Google Play when you install the game again with the same Google account.
+          Gems and coins you bought are used up when they are added to your game and are not restored.
+        </p>
 
-          <div class="card contact-card">
-            <div>
-              <span class="label">Contact</span>
-              <div class="value">Questions?</div>
-            </div>
-            <a class="button" href="https://mail.google.com/mail/u/0/?to=support.artyomblack@gmail.com&amp;tf=cm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="openEmailLink(event, this.href)">Send email</a>
-          </div>
+        <h2 class="sec" id="analytics"><span class="n">4.</span><span>Firebase Analytics</span></h2>
+        <p>
+          We use <strong>Google Firebase Analytics</strong> to understand how the game is played, which parts are too hard
+          or too easy, and where it can be better. Google processes this information for us.
+        </p>
+        <p>The game sends events like these:</p>
+        <ul>
+          <li><strong>Matches:</strong> starting and ending a match, with the chapter, mode (chapters or Endless), result (win, lose or quit), time played, zombies defeated and wave reached; starting and first winning each chapter; unlocking a new chapter; and finishing the tutorial.</li>
+          <li><strong>Progress:</strong> reaching a new rank, claiming the daily reward, and using the Lucky Spin.</li>
+          <li><strong>Shop:</strong> opening the shop or the No Ads offer, tapping a buy button (with the product), and spending coins or gems in the game (with the item and amount).</li>
+          <li><strong>Ads:</strong> a reward video watched to the end (with what it was for), and a full-screen ad being shown.</li>
+          <li><strong>Updates:</strong> starting a game update from the update window.</li>
+        </ul>
+        <p>
+          Firebase also collects some things on its own, such as first open, sessions, time in the game, app updates
+          and removals, device and app information, an app instance ID, rough location from your IP address, how the
+          game was installed, and Google Play purchases. If you're offline, events wait on your phone and are sent later.
+          The game doesn't give Firebase your name, email or any account ID.
+        </p>
+        <p>
+          More from Google:
+          <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase privacy and security</a>,
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from apps that use its services</a>,
+          and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+        </p>
+
+        <h2 class="sec" id="ads"><span class="n">5.</span><span>Ads (Google AdMob)</span></h2>
+        <p>Horde Hunter is free to play and shows ads from <strong>Google AdMob</strong>:</p>
+        <ul>
+          <li><strong>Reward videos (optional).</strong> You choose to watch them, for example to revive in a match, double your match or daily rewards, try an item for one Endless match, or get an extra Lucky Spin. You get the reward only if Google reports that the video was watched to the end.</li>
+          <li><strong>Full-screen ads between matches.</strong> None in your first 4 matches. After that, one may appear after a match that lasted at least 60 seconds, unless you watched a reward video in that match.</li>
+        </ul>
+        <p>
+          The one-time <strong>No Ads</strong> purchase removes the full-screen ads between matches. Reward videos stay
+          available, because they are always your choice.
+        </p>
+        <p>
+          When the game starts, it asks Google for your ads consent status and, where the law asks for it (for example in
+          the EU, the UK and some US states), shows Google's consent message so you can choose before ads are personalised.
+          Google AdMob and the advertising partners Google works with may collect your <strong>Android Advertising ID</strong>,
+          IP address and rough location, phone and app information, and how you interact with ads. They use it to show ads
+          (which may be personalised), measure them and prevent fraud. We never send AdMob your game progress.
+        </p>
+        <p>
+          <strong>Your choice.</strong> Without consent you may still see non-personalised ads. You can reset or delete your
+          Advertising ID, or turn off personalised ads, in your phone's settings (Settings → Google → Ads, or
+          Settings → Privacy → Ads, depending on the phone).
+        </p>
+        <p>
+          More from Google:
+          <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses information for ads</a>
+          and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+        </p>
+
+        <h2 class="sec" id="purchases"><span class="n">6.</span><span>In-app purchases</span></h2>
+        <p>
+          You can play the whole game without paying. You can also buy optional items with real money: heroes, weapons,
+          pets, item packs, gems, coins and No Ads. All payments go through <strong>Google Play Billing</strong>.
+          Google handles the payment, and we never receive your card or bank details.
+        </p>
+        <p>
+          Google Play tells the game what you bought so the game can give it to you, and restores one-time purchases when
+          you reinstall the game with the same Google account. Prices shown in the game come from Google Play. Nothing is
+          bought without your confirmation in Google Play. For refunds, see our
+          <a href="../terms-of-service/#purchases">Terms of Service</a>.
+        </p>
+
+        <h2 class="sec" id="google-play"><span class="n">7.</span><span>App updates and ratings</span></h2>
+        <p>
+          The game uses Google Play to check whether a newer version is available and, if you choose to update, downloads
+          and installs it through Google Play. It may also ask you to rate the game and then open Google Play's rating
+          window inside the game. These are run by Google. We don't get your Google account details from them, and Google
+          doesn't tell us what rating you gave.
+        </p>
+
+        <h2 class="sec" id="phone-features"><span class="n">8.</span><span>Phone features</span></h2>
+        <ul>
+          <li><strong>Internet and network state</strong>, for ads, analytics, Google Play purchases and update checks.</li>
+          <li><strong>Vibration</strong>, for hits and game feedback. You can turn it off in the game's settings.</li>
+        </ul>
+        <p>The game doesn't send notifications.</p>
+
+        <h2 class="sec" id="not-collected"><span class="n">9.</span><span>What we don't collect</span></h2>
+        <p>
+          The game doesn't ask for an account, your name or your email, and it doesn't access your contacts, calls,
+          text messages, microphone, camera, precise location, photos or files.
+        </p>
+
+        <h2 class="sec" id="how-we-use"><span class="n">10.</span><span>How we use information</span></h2>
+        <ul>
+          <li>to run the game and keep your progress and settings;</li>
+          <li>to process, give and restore purchases through Google Play;</li>
+          <li>to show ads and give the rewards of reward videos;</li>
+          <li>to understand how the game is played, balance chapters and improve the game;</li>
+          <li>to find and fix bugs, cheating, misuse and security problems;</li>
+          <li>to answer your messages; and</li>
+          <li>to follow the law.</li>
+        </ul>
+
+        <h2 class="sec" id="legal-bases"><span class="n">11.</span><span>Legal bases</span></h2>
+        <p>Where the law asks for a legal reason to use personal information (for example in the EU and UK), we rely on:</p>
+        <ul>
+          <li><strong>contract</strong>, to provide the game and anything you buy;</li>
+          <li><strong>legitimate interests</strong>, to understand how the game is played, fix problems, improve it and show non-personalised ads that keep it free, without overriding your rights;</li>
+          <li><strong>consent</strong>, for personalised ads where the law requires it, which you can take back any time; and</li>
+          <li><strong>legal obligations</strong>, when the law requires it.</li>
+        </ul>
+
+        <h2 class="sec" id="sharing"><span class="n">12.</span><span>Who we share it with</span></h2>
+        <p>
+          We <strong>don't sell</strong> your personal information for money. Google AdMob and its advertising partners receive
+          the ads information in section 5 to show ads. Some US state laws call this "sharing" for targeted advertising;
+          you can opt out with the ad settings on your phone (section 5) or by messaging us.
+          Information is handled by these service providers:
+        </p>
+        <ul>
+          <li><strong>Google</strong>, for Firebase Analytics, AdMob ads, Google Play purchases, updates and ratings;</li>
+          <li><strong>FormSubmit</strong>, which delivers messages you send through the chat on this website.</li>
+        </ul>
+        <p>
+          We may also share information if the law requires it, or to protect people's safety, our rights, or the game.
+        </p>
+
+        <h2 class="sec" id="keeping-deleting"><span class="n">13.</span><span>How long we keep it and how to delete it</span></h2>
+        <ul>
+          <li><strong>Delete everything on your phone:</strong> clear the game's storage or uninstall the game. This also deletes your progress (see section 3).</li>
+          <li><strong>Analytics:</strong> event data linked to the app instance ID is kept by Firebase for the period set in our Firebase settings, never longer than 14 months; after that only totals without any ID remain. Uninstalling resets the app instance ID, and you can reset your Advertising ID in your phone's settings.</li>
+          <li><strong>Ads:</strong> kept by Google AdMob under Google's own retention rules (see Google's links in section 5).</li>
+          <li><strong>Purchases:</strong> Google Play keeps your purchase history under Google's rules. You can see it in Google Play → Payments &amp; subscriptions → Budget &amp; history.</li>
+          <li><strong>Support messages:</strong> kept as long as needed to answer you and keep a record of the conversation, then deleted. Ask us any time to delete them sooner.</li>
+        </ul>
+        <div class="note">
+          <p>There's no Horde Hunter account, so there's no account to delete. For any other privacy request, send us a message (see section 20).</p>
         </div>
-      </div>
-    </header>
 
-    <main class="main">
-      <div class="doc-view active" id="privacy-view">
-        <nav class="toc" aria-label="Privacy Policy table of contents">
-          <h2>Contents</h2>
-          <a href="#overview">1. Overview</a>
-          <a href="#collect">2. Information We Collect</a>
-          <a href="#use">3. How We Use Information</a>
-          <a href="#third-party">4. Third-Party Services</a>
-          <a href="#retention">5. Data Retention and Deletion</a>
-          <a href="#children">6. Children’s Privacy</a>
-          <a href="#security">7. Data Security</a>
-          <a href="#choices">8. Your Choices</a>
-          <a href="#changes">9. Changes to This Policy</a>
-          <a href="#contact">10. Contact</a>
-        </nav>
+        <h2 class="sec" id="your-rights"><span class="n">14.</span><span>Your rights</span></h2>
+        <p>
+          Depending on where you live, you may have the right to access, correct, delete or move your information,
+          to limit or object to how it's used, to take back any consent you gave (this doesn't affect what was done
+          before), and to complain to your data protection authority. In Armenia, that is the Personal Data Protection
+          Agency of the Ministry of Justice; in the EU or UK, the authority in your country. In some US states you can also
+          opt out of targeted advertising and ask what we collect.
+        </p>
+        <p>
+          You don't have to give us any personal information: the game works without an account, a name or an email.
+          We don't make decisions about you based only on automated processing that have legal or similarly important effects.
+          To use a right, message us (section 20). We answer within one month, free of charge.
+        </p>
+        <p>
+          Because there are no accounts, we may not be able to link analytics data to you. We'll still answer every
+          real privacy request as the law requires.
+        </p>
 
-        <article class="content">
-          <section id="overview">
-            <h2>1. Overview</h2>
-            <p>
-              This Privacy Policy explains how information is collected, used, stored, and disclosed when you install,
-              access, or play <strong>Tunnel Ride</strong> (the “Game”).
-            </p>
-            <p>
-              Tunnel Ride requires an active internet connection to start and play. In connection with gameplay, app distribution,
-              platform functionality, and advertising, certain information may be stored locally on your device and certain
-              information may be processed by third-party service providers.
-            </p>
-          </section>
+        <h2 class="sec" id="security"><span class="n">15.</span><span>Security</span></h2>
+        <p>
+          Information sent to Firebase, AdMob and Google Play is encrypted in transit. We take reasonable care to protect
+          information, but no app, network or service can be 100% secure.
+        </p>
 
-          <section id="collect">
-            <h2>2. Information We Collect</h2>
-            <p>Depending on your device, platform, and the services used in connection with the Game, the following categories of information may be collected or processed:</p>
-            <ul>
-              <li><strong>Device and technical information:</strong> device model, operating system version, app version, language, general diagnostic information, and crash, stability, or performance data.</li>
-              <li><strong>Gameplay and local data:</strong> game settings, progress, scores, unlocks, and similar gameplay information stored locally on your device.</li>
-              <li><strong>Advertising and identifier data:</strong> IP address, advertising identifiers or similar device identifiers, ad interactions, and basic app interaction data that may be processed by advertising or platform providers.</li>
-              <li><strong>Connectivity verification data:</strong> the Game may send a lightweight network request to verify whether an active internet connection is available before gameplay begins.</li>
-            </ul>
-            <div class="note">
-              Tunnel Ride does not require you to create a user account. If you contact the developer directly by email,
-              the information you provide in your message will be used only to respond to your request.
-            </div>
-          </section>
+        <h2 class="sec" id="international"><span class="n">16.</span><span>International transfers</span></h2>
+        <p>
+          Our service providers, mainly Google, may handle information in other countries than yours, including the United
+          States. Google protects these transfers with safeguards such as the EU Standard Contractual Clauses and the
+          EU-U.S. Data Privacy Framework.
+        </p>
 
-          <section id="use">
-            <h2>3. How We Use Information</h2>
-            <p>Information handled in connection with the Game may be used to:</p>
-            <ul>
-              <li>operate, maintain, and provide the Game,</li>
-              <li>verify internet connectivity and determine whether access to the Game can be provided,</li>
-              <li>store gameplay progress and user preferences on your device,</li>
-              <li>improve stability, performance, and gameplay quality,</li>
-              <li>identify, diagnose, and resolve technical issues,</li>
-              <li>serve and measure advertising where ads are enabled, and</li>
-              <li>respond to support or privacy-related inquiries sent to the developer.</li>
-            </ul>
-          </section>
+        <h2 class="sec" id="children"><span class="n">17.</span><span>Children</span></h2>
+        <p>
+          Horde Hunter isn't made for children under 13. We don't knowingly collect personal information from children
+          under 13 (or the minimum age in your country). If you're a parent and think your child sent us personal
+          information, message us and we'll take care of it.
+        </p>
 
-          <section id="third-party">
-            <h2>4. Third-Party Services</h2>
-            <p>
-              Tunnel Ride may use third-party services and SDKs, including Google Play services and Google AdMob / Google Mobile Ads,
-              for app distribution, platform functionality, and advertising.
-            </p>
-            <p>
-              These third-party services may collect or process information in accordance with their own privacy policies and terms.
-              Their data practices are independent from this website and may include the processing of device information, identifiers,
-              IP address, diagnostic data, advertising data, and app interaction data.
-            </p>
-          </section>
+        <h2 class="sec" id="other-sites"><span class="n">18.</span><span>Links to other sites</span></h2>
+        <p>
+          The game and this website link to other websites and services. We're not responsible for what they do with your information.
+        </p>
 
-          <section id="retention">
-            <h2>5. Data Retention and Deletion</h2>
-            <p>
-              Gameplay progress, settings, and similar local data stored by the Game generally remain on your device until you
-              uninstall the Game or clear the app’s data through your device settings.
-            </p>
-            <p>
-              Information processed by third-party service providers is retained in accordance with their own retention practices,
-              legal obligations, and operational requirements. If you have a question about data handling or would like to make a
-              privacy-related request, you may contact the developer using the email address listed below.
-            </p>
-          </section>
+        <h2 class="sec" id="changes"><span class="n">19.</span><span>Changes to this policy</span></h2>
+        <p>
+          When the game or the law changes, we'll update this policy and change the "Last updated" date at the top.
+          For important changes, we'll also let you know in the game or on the Google Play page.
+        </p>
 
-          <section id="children">
-            <h2>6. Children’s Privacy</h2>
-            <p>
-              Tunnel Ride is not intended to knowingly collect personal information directly from children below the age required by
-              applicable law without appropriate authorization. If you believe that personal information may have been provided
-              improperly, please contact the developer so the matter can be reviewed.
-            </p>
-          </section>
+        <h2 class="sec" id="contact"><span class="n">20.</span><span>Contact us</span></h2>
+        <p>
+          Have a question or a privacy request? Tap the chat button in the bottom corner, or email
+          <a href="mailto:support.artyomblack@gmail.com">support.artyomblack@gmail.com</a>.
+        </p>
+        <p>
+          Chat messages are delivered by <strong>FormSubmit</strong>, which forwards your email address and message to
+          support.artyomblack@gmail.com. FormSubmit says it keeps messages for up to 30 days; see
+          <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">formsubmit.co</a>.
+          We only use your email to reply and to keep a record of support and privacy conversations.
+          Please don't send sensitive personal information unless your request needs it.
+        </p>
+        <div class="contact">
+          <p><strong>Privacy contact</strong><br /><a href="mailto:support.artyomblack@gmail.com">support.artyomblack@gmail.com</a></p>
+          <button class="btn" type="button" data-open-chat>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+            Message us
+          </button>
+        </div>
 
-          <section id="security">
-            <h2>7. Data Security</h2>
-            <p>
-              Reasonable administrative, technical, and organizational measures are used to help protect information related to the Game.
-              However, no method of electronic storage, transmission, or processing can be guaranteed to be completely secure.
-            </p>
-          </section>
-
-          <section id="choices">
-            <h2>8. Your Choices</h2>
-            <p>Depending on your device and platform settings, you may be able to:</p>
-            <ul>
-              <li>uninstall the Game at any time,</li>
-              <li>clear locally stored app data through your device settings,</li>
-              <li>manage advertising and privacy preferences available on your device or Google account,</li>
-              <li>choose whether to contact the developer with privacy-related questions or requests, and</li>
-              <li>stop using the Game if you do not want to use a service that requires an active internet connection.</li>
-            </ul>
-          </section>
-
-          <section id="changes">
-            <h2>9. Changes to This Policy</h2>
-            <p>
-              This Privacy Policy may be updated from time to time. If changes are made, the updated version will be posted on this page
-              together with a revised effective date.
-            </p>
-          </section>
-
-          <section id="contact">
-            <h2>10. Contact</h2>
-            <p>If you have questions about this Privacy Policy or would like to make a privacy-related request, you can contact the developer here:</p>
-            <div class="contact-box">
-              <a class="email" href="https://mail.google.com/mail/u/0/?to=support.artyomblack@gmail.com&amp;tf=cm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="openEmailLink(event, this.href)">support.artyomblack@gmail.com</a>
-            </div>
-          </section>
-        </article>
-      </div>
-
-      <div class="doc-view" id="terms-view"></div>
+        <footer class="site-foot">
+          <p>© 2026 Horde Hunter by artyom black. All rights reserved, except third-party materials used under their own licenses.</p>
+        </footer>
+      </article>
     </main>
-
-    <p class="footer">© 2026 Tunnel Ride</p>
   </div>
-  <script>
-    function openEmailLink(event, gmailUrl) {
-      event.preventDefault();
-      const fallbackUrl = "mailto:support.artyomblack@gmail.com";
-      const newTab = window.open(gmailUrl, "_blank", "noopener,noreferrer");
-      if (!newTab) {
-        window.location.href = fallbackUrl;
-      }
-    }
 
-    const docs = {
-      privacy: {
-        eyebrow: 'Tunnel Ride • Privacy Policy',
-        heading: 'Privacy Policy',
-        title: 'Tunnel Ride — Privacy Policy',
-        date: 'March 30, 2026'
-      },
-      terms: {
-        eyebrow: 'Tunnel Ride • Terms of Service',
-        heading: 'Terms of Service',
-        title: 'Tunnel Ride — Terms of Service',
-        date: 'April 19, 2026'
-      }
-    };
+  <button class="chat-fab" id="chatFab" type="button" aria-controls="chat" aria-expanded="false" aria-label="Message us"><svg class="bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.8"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 
-    function setActiveDoc(doc) {
-      const isTerms = doc === 'terms';
-      document.getElementById('privacy-view').classList.toggle('active', !isTerms);
-      document.getElementById('terms-view').classList.toggle('active', isTerms);
-      document.getElementById('privacy-toggle').classList.toggle('active', !isTerms);
-      document.getElementById('terms-toggle').classList.toggle('active', isTerms);
-      document.getElementById('hero-eyebrow').textContent = docs[doc].eyebrow;
-      document.getElementById('hero-heading').textContent = docs[doc].heading;
-      document.getElementById('effective-date').textContent = docs[doc].date;
-      document.title = docs[doc].title;
-      window.scrollTo({ top: 0 });
-    }
+  <section class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="chatTitle" aria-hidden="true">
+    <div class="chat-head">
+      <img src="../assets/icon.webp" alt="" width="38" height="38" />
+      <div><b id="chatTitle">Horde Hunter support</b><span>We reply by email</span></div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="chat-log" id="chatLog" aria-live="polite">
+      <div class="msg them">Hi! Ask us anything about the game, a purchase or your privacy. We'll answer by email.</div>
+    </div>
+    <form class="chat-form" id="chatForm" novalidate>
+      <label class="sr" for="chatEmail">Your email</label>
+      <input id="chatEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email, so we can reply" required />
+      <div class="row">
+        <label class="sr" for="chatText">Message</label>
+        <textarea id="chatText" name="message" rows="1" placeholder="Write a message…" required></textarea>
+        <button class="send" id="chatSend" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </div>
+      <input class="hp" id="chatHp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="chat-fine">Sent by FormSubmit to support.artyomblack@gmail.com. See the <a href="../privacy-policy/#contact">Privacy Policy</a>.</p>
+    </form>
+  </section>
 
-    document.getElementById('privacy-toggle').addEventListener('click', function() {
-      location.href = '../privacy-policy/';
-    });
-
-    document.getElementById('terms-toggle').addEventListener('click', function() {
-      location.href = '../terms-of-service/';
-    });
-
-    setActiveDoc('privacy');
-  </script>
+  <script src="../assets/legal.js?v=1"></script>
 </body>
 </html>

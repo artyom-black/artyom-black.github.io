@@ -1,582 +1,354 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Terms of Service for this app. The other document is at ../privacy-policy/ -->
+  <!-- Terms of Service for Horde Hunter. The other document is at ../privacy-policy/
+       Styles and scripts for both pages: ../assets/legal.css and ../assets/legal.js -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Privacy Policy and Terms of Service for Tunnel Ride, including internet connectivity checks, gameplay data, ownership, and third-party services." />
-  <title>Tunnel Ride — Terms of Service</title>
-  <style>
-    :root {
-      --bg: #f4f4f2;
-      --panel: #ffffff;
-      --panel-soft: #fafaf9;
-      --text: #111111;
-      --muted: #666666;
-      --line: #dfdfdb;
-      --line-strong: #cfcfca;
-      --shadow: 0 16px 40px rgba(0, 0, 0, 0.05);
-      --radius-xl: 28px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(0,0,0,0.04), transparent 24%),
-        radial-gradient(circle at bottom right, rgba(0,0,0,0.03), transparent 22%),
-        var(--bg);
-      line-height: 1.7;
-    }
-
-    a { color: inherit; }
-
-    .page {
-      width: min(1100px, 100%);
-      margin: 0 auto;
-      padding: 28px 20px 72px;
-    }
-
-    .hero {
-      background: linear-gradient(180deg, #ffffff, #fbfbfa);
-      border: 1px solid rgba(17, 17, 17, 0.08);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow);
-      padding: 34px;
-      margin-bottom: 24px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 8px 14px;
-      border: 1px solid rgba(17,17,17,0.10);
-      border-radius: 999px;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: rgba(255,255,255,0.85);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
-      gap: 22px;
-      align-items: stretch;
-      margin-top: 18px;
-    }
-
-    .hero-title {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      min-height: 208px;
-      text-align: left;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .hero-title-inner {
-      width: 100%;
-      margin: auto 0;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2.6rem, 6vw, 4.8rem);
-      line-height: 0.98;
-      letter-spacing: -0.05em;
-    }
-
-    .lead {
-      max-width: 720px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .summary {
-      display: grid;
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--panel-soft);
-      border: 1px solid rgba(17,17,17,0.08);
-      border-radius: var(--radius-lg);
-      padding: 18px 18px 16px;
-    }
-
-    .triple {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .value {
-      font-size: 1rem;
-      word-break: break-word;
-    }
-
-    .contact-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: flex-start;
-      min-height: 42px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 1px solid #111111;
-      background: #111111;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .button:hover {
-      transform: translateY(-1px);
-      opacity: 0.96;
-    }
-
-    .button,
-    .email {
-      cursor: pointer;
-      position: relative;
-      z-index: 2;
-      pointer-events: auto;
-    }
-
-    .contact-card,
-    .contact-box {
-      position: relative;
-      z-index: 1;
-    }
-
-    .switcher {
-      width: 100%;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-
-    .switcher .toggle {
-      appearance: none;
-      border: 1px solid rgba(17,17,17,0.12);
-      background: #ffffff;
-      color: var(--text);
-      border-radius: 999px;
-      min-height: 42px;
-      padding: 0 16px;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .switcher .toggle:hover {
-      transform: translateY(-1px);
-      background: #f7f7f6;
-    }
-
-    .switcher .toggle.active {
-      background: #111111;
-      color: #ffffff;
-      border-color: #111111;
-    }
-
-    .main {
-      display: grid;
-      grid-template-columns: 270px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    .toc,
-    .content {
-      background: var(--panel);
-      border: 1px solid rgba(17,17,17,0.08);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow);
-    }
-
-    .toc {
-      position: sticky;
-      top: 20px;
-      padding: 20px;
-    }
-
-    .toc h2 {
-      margin: 0 0 12px;
-      font-size: 0.92rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .toc a {
-      display: block;
-      text-decoration: none;
-      padding: 10px 12px;
-      border-radius: 12px;
-      color: var(--text);
-      border: 1px solid transparent;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .toc a:hover {
-      background: #f7f7f6;
-      border-color: rgba(17,17,17,0.08);
-      transform: translateX(2px);
-    }
-
-    .content {
-      overflow: hidden;
-    }
-
-    section {
-      padding: 28px 34px;
-      border-top: 1px solid var(--line);
-    }
-
-    section:first-child {
-      border-top: none;
-    }
-
-    section h2 {
-      margin: 0 0 12px;
-      font-size: 1.45rem;
-      letter-spacing: -0.03em;
-    }
-
-    p {
-      margin: 0 0 12px;
-    }
-
-    ul {
-      margin: 10px 0 0;
-      padding-left: 22px;
-    }
-
-    li {
-      margin: 8px 0;
-    }
-
-    .note {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: #f8f8f7;
-      color: #1f1f1f;
-    }
-
-    .contact-box {
-      margin-top: 10px;
-      padding: 18px;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-lg);
-      background: #fbfbfa;
-    }
-
-    .email {
-      display: inline-block;
-      margin-top: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(17,17,17,0.22);
-    }
-
-    .footer {
-      margin-top: 18px;
-      text-align: left;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .doc-view {
-      display: none;
-    }
-
-    .doc-view.active {
-      display: contents;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid,
-      .main {
-        grid-template-columns: 1fr;
-      }
-
-      .toc {
-        position: static;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .page {
-        padding-left: 14px;
-        padding-right: 14px;
-      }
-
-      .hero,
-      .toc,
-      .content {
-        border-radius: 22px;
-      }
-
-      .hero {
-        padding: 22px;
-      }
-
-      .triple {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      section {
-        padding: 22px;
-      }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="description" content="The rules for playing Horde Hunter: your license, our content and characters, virtual items, purchases and refunds, ads, fair play and your rights." />
+  <title>Horde Hunter — Terms of Service</title>
+  <link rel="icon" href="../assets/icon.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;family=Montserrat:wght@700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../assets/legal.css?v=1" />
 </head>
-<body>
-  <div class="page">
-    <header class="hero">
-      <span class="eyebrow" id="hero-eyebrow">Tunnel Ride • Terms of Service</span>
-      <div class="hero-grid">
-        <div class="hero-title">
-          <div class="hero-title-inner">
-            <h1 id="hero-heading">Terms of Service</h1>
-            <p class="lead" id="hero-lead">This page contains the Privacy Policy and Terms of Service for Tunnel Ride. Use the buttons below to switch between them.</p>
+<body data-doc="terms">
+  <header class="topbar">
+    <a class="brand" href="../"><img src="../assets/icon.webp" alt="" width="32" height="32" />Horde Hunter</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Sections</button>
+  </header>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="shell">
+    <aside class="side" id="side" aria-label="Legal documents and sections">
+      <a class="brand" href="../"><img src="../assets/icon.webp" alt="" width="40" height="40" />Horde Hunter</a>
+      <nav class="switch" aria-label="Legal documents">
+        <a href="../privacy-policy/">Privacy Policy</a>
+        <a href="../terms-of-service/" aria-current="page">Terms of Service</a>
+      </nav>
+      <nav aria-label="Sections of the Terms of Service">
+        <ol class="toc">
+          <li><a href="#agreement"><span class="n">1</span><span>Agreeing to these terms</span></a></li>
+          <li><a href="#who"><span class="n">2</span><span>Who can play</span></a></li>
+          <li><a href="#license"><span class="n">3</span><span>Your license to play</span></a></li>
+          <li><a href="#our-content"><span class="n">4</span><span>Our game, characters and content</span></a></li>
+          <li><a href="#third-party-content"><span class="n">5</span><span>Third-party content and licences</span></a></li>
+          <li><a href="#free"><span class="n">6</span><span>Free to play</span></a></li>
+          <li><a href="#virtual"><span class="n">7</span><span>Coins, gems and virtual items</span></a></li>
+          <li><a href="#purchases"><span class="n">8</span><span>Purchases and refunds</span></a></li>
+          <li><a href="#ads"><span class="n">9</span><span>Ads and rewards</span></a></li>
+          <li><a href="#progress"><span class="n">10</span><span>Your progress</span></a></li>
+          <li><a href="#fair-play"><span class="n">11</span><span>Fair play</span></a></li>
+          <li><a href="#updates"><span class="n">12</span><span>Updates and changes to the game</span></a></li>
+          <li><a href="#privacy"><span class="n">13</span><span>Privacy</span></a></li>
+          <li><a href="#services"><span class="n">14</span><span>Third-party services</span></a></li>
+          <li><a href="#warranty"><span class="n">15</span><span>No warranty</span></a></li>
+          <li><a href="#liability"><span class="n">16</span><span>Limits on liability</span></a></li>
+          <li><a href="#ending"><span class="n">17</span><span>Ending these terms</span></a></li>
+          <li><a href="#changes"><span class="n">18</span><span>Changes to these terms</span></a></li>
+          <li><a href="#law"><span class="n">19</span><span>Governing law and disputes</span></a></li>
+          <li><a href="#general"><span class="n">20</span><span>General</span></a></li>
+          <li><a href="#contact"><span class="n">21</span><span>Contact us</span></a></li>
+        </ol>
+      </nav>
+      <p class="side-foot">Last updated December 5, 2026</p>
+    </aside>
+
+    <main>
+      <article class="doc" id="terms-of-service" aria-labelledby="docTitle">
+        <header class="doc-head">
+          <img class="app-icon" src="../assets/icon.webp" alt="Horde Hunter app icon" width="84" height="84" />
+          <div>
+            <h1 id="docTitle">Terms of Service</h1>
+            <p class="dates">Updated December 5, 2026</p>
           </div>
-          <div class="switcher" aria-label="Legal document switcher">
-            <button class="toggle" id="privacy-toggle" type="button" data-doc="privacy">Privacy Policy</button>
-            <button class="toggle active" id="terms-toggle" type="button" data-doc="terms">Terms of Service</button>
-          </div>
+        </header>
+
+        <p class="intro">
+          These terms are the agreement between you and the developer of <strong>Horde Hunter</strong>
+          (<strong>artyom black, Artyom Sarkisyan</strong>, "we", "us") for using the Horde Hunter game for Android (the "game")
+          and this website.
+        </p>
+
+        <section class="glance" aria-labelledby="glance">
+          <h2 id="glance">The short version</h2>
+          <ul>
+            <li>The game is free to play. Every purchase is optional, and you can play and try items before buying.</li>
+            <li>Horde Hunter, its characters, heroes, pets, weapons, zombies, worlds and art belong to us. You may not copy them or use them in your own games, apps or products.</li>
+            <li>Coins, gems and items have no real-money value and can't be sold or swapped for money.</li>
+            <li>Purchases are final. We don't give refunds because you changed your mind or stopped liking the game. Refunds go through Google Play, and your legal consumer rights always stay.</li>
+            <li>The game shows ads. "No Ads" removes the ads between matches; reward videos stay optional.</li>
+            <li>Play fair: no cheats, hacks or modified versions of the game.</li>
+          </ul>
+        </section>
+
+        <h2 class="sec" id="agreement"><span class="n">1.</span><span>Agreeing to these terms</span></h2>
+        <p>
+          By downloading, installing or playing the game, you agree to these terms and to our
+          <a href="../privacy-policy/">Privacy Policy</a>. If you don't agree, please don't use the game.
+          Google Play's own terms also apply to downloads and payments made through Google Play.
+        </p>
+
+        <h2 class="sec" id="who"><span class="n">2.</span><span>Who can play</span></h2>
+        <p>
+          The game is made for players aged 13 and older. If you are under the age of adulthood where you live, a parent
+          or guardian must agree to these terms for you and is responsible for any purchases you make. Parents can
+          control purchases with Google Play's purchase approval and parental controls.
+        </p>
+
+        <h2 class="sec" id="license"><span class="n">3.</span><span>Your license to play</span></h2>
+        <p>
+          We give you a personal, limited, non-exclusive, non-transferable and revocable license to install and play the
+          game on Android devices you own or control, for your own non-commercial entertainment, as long as you follow
+          these terms. The game is licensed to you, not sold. We keep every right we don't clearly give you here.
+        </p>
+
+        <h2 class="sec" id="our-content"><span class="n">4.</span><span>Our game, characters and content</span></h2>
+        <p>
+          Horde Hunter and everything in it that we made are our property and are protected by copyright, trademark and
+          other intellectual property laws in Armenia and around the world. This includes:
+        </p>
+        <ul>
+          <li>the name "Horde Hunter", its logo and app icon;</li>
+          <li>all heroes and characters (for example Pop Star Luna, Valkyrie Freya, Cyber Ninja, Mech Trooper, Scout Mia, Sheriff and the others), their names, looks, outfits, faces and personalities;</li>
+          <li>all pets, weapons, zombies, bosses, special zombies, items, packs, chapters, worlds and maps, and their names and designs;</li>
+          <li>the game's art, 3D models, animations, visual style, interface, screens, text, story, music arrangements and sound design that we made;</li>
+          <li>the game's code, and the way its features, progression, ranks and rewards are designed and presented; and</li>
+          <li>screenshots, videos, store graphics and other marketing materials.</li>
+        </ul>
+        <p>Without our written permission, you may not:</p>
+        <ul>
+          <li>copy, reproduce, publish, sell, rent or distribute the game or any part of it;</li>
+          <li>use our characters, heroes, pets, weapons, zombies, names or designs, or anything that copies or closely imitates them, in other games, apps, videos for sale, merchandise, NFTs or any commercial product;</li>
+          <li>make clones, copies, remakes or "inspired-by" versions of Horde Hunter that copy its characters, content or look;</li>
+          <li>extract, rip or reuse the game's models, art, sounds or code;</li>
+          <li>decompile, reverse engineer, modify or create derivative works of the game, except where the law expressly allows it;</li>
+          <li>use the game's content to train artificial intelligence or machine-learning models; or</li>
+          <li>remove or change any copyright, trademark or other notices.</li>
+        </ul>
+        <p>
+          <strong>Videos and streams are welcome.</strong> You may record, stream and share videos and screenshots of
+          yourself playing Horde Hunter on platforms like YouTube, TikTok and Twitch, including monetised channels, as
+          long as you don't claim the game as your own, don't suggest that we endorse you, and don't use our content in a
+          misleading or harmful way. We may ask you to remove content that breaks these terms.
+        </p>
+        <p>
+          If you send us ideas, suggestions or feedback, we may use them freely, without paying you or giving credit.
+        </p>
+
+        <h2 class="sec" id="third-party-content"><span class="n">5.</span><span>Third-party content and licences</span></h2>
+        <p>
+          Some sound effects and music in the game were made by other creators and are used under their own free
+          licences (such as CC0, Creative Commons Attribution, GNU GPL and GNU FDL). They belong to their authors, not to
+          us, and their licences apply to them instead of section 4. The full list, with authors and licences, is on our
+          <a href="../credits/">Credits and Licences</a> page. The game is built with the Godot Engine (MIT licence) and
+          uses Google libraries under Google's terms.
+        </p>
+
+        <h2 class="sec" id="free"><span class="n">6.</span><span>Free to play</span></h2>
+        <p>
+          Horde Hunter is free to download and play. You can play every chapter and Endless mode, earn coins and gems by
+          playing, and unlock many heroes, weapons and pets without paying. Paying is never required to play.
+        </p>
+
+        <h2 class="sec" id="virtual"><span class="n">7.</span><span>Coins, gems and virtual items</span></h2>
+        <p>
+          The game has virtual currencies (coins and gems) and virtual items (heroes, weapons, pets, packs, upgrades and
+          more), whether you earn them by playing or get them with a purchase. You get a limited license to use them in
+          the game. You don't own them, and:
+        </p>
+        <ul>
+          <li>they have no real-money value and can't be exchanged for money, sold, traded or moved to another person or game;</li>
+          <li>they can only be used inside Horde Hunter;</li>
+          <li>we may change their prices, stats, look, names or how they work, for example to balance the game; and</li>
+          <li>if you break these terms, we may remove them.</li>
+        </ul>
+
+        <h2 class="sec" id="purchases"><span class="n">8.</span><span>Purchases and refunds</span></h2>
+        <p>
+          <strong>All purchases are optional.</strong> You can buy heroes, weapons, pets, item packs, gems, coins and No
+          Ads with real money through <strong>Google Play</strong>. Google handles the payment under its own terms, and the
+          price you pay is the one Google Play shows you before you confirm. Nothing is bought without your confirmation.
+        </p>
+        <p>
+          <strong>Try before you buy.</strong> Because the game is free, you can play as long as you like before spending
+          anything, and you can watch a reward video to try many heroes, weapons and pets in an Endless match before buying
+          them. We ask you to use these to decide whether you want an item.
+        </p>
+        <p>
+          <strong>All sales are final.</strong> A purchase is delivered to your game as soon as Google Play confirms it.
+          As far as the law allows, we don't give refunds or exchanges because you changed your mind, no longer like the
+          game or an item, stopped playing, or deleted the game. These choices are yours, and we are not responsible for them.
+        </p>
+        <p>
+          <strong>How refunds work.</strong> Payments are taken by Google, so any refund request goes to Google Play and is
+          decided by Google under the
+          <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">Google Play refund policy</a>.
+          If a purchase is refunded or charged back, we may remove the items or currency it gave you, even if you have already used them.
+        </p>
+        <p>
+          <strong>If something goes wrong.</strong> If you paid and didn't receive your item, or an item doesn't work as
+          described, message us (section 21) and we'll fix it or make it right.
+        </p>
+        <p>
+          <strong>EU and UK right of withdrawal.</strong> Items are digital content delivered right after you pay. When you
+          buy through Google Play, you ask for this immediate delivery and acknowledge that you lose the 14-day right of
+          withdrawal once delivery starts.
+        </p>
+        <div class="note">
+          <p>Nothing in these terms takes away consumer rights you have by law, including rights if an item is faulty or not as described.</p>
+        </div>
+        <p>
+          <strong>Restoring purchases.</strong> One-time purchases (heroes, weapons, pets, packs and No Ads) are restored by
+          Google Play when you install the game again with the same Google account. Gems and coins are used up when they're
+          added to your game and are not restored.
+        </p>
+
+        <h2 class="sec" id="ads"><span class="n">9.</span><span>Ads and rewards</span></h2>
+        <p>Ads keep Horde Hunter free. The game shows ads from Google AdMob:</p>
+        <ul>
+          <li><strong>Reward videos</strong> are always optional. You choose to watch one to revive, double rewards, try an item, or get an extra Lucky Spin. You get the reward only when the video is watched to the end. If no ad is available, the reward can't be given that time.</li>
+          <li><strong>Full-screen ads</strong> may appear between matches: none in your first 4 matches, and after that only after a match that lasted at least 60 seconds and in which you didn't watch a reward video.</li>
+          <li><strong>No Ads</strong> is a one-time purchase that removes the full-screen ads between matches. Reward videos stay available, because they're your choice.</li>
+        </ul>
+        <p>
+          We don't control the content of each ad; advertisers are responsible for their ads. You can manage personalised ads
+          in your phone's settings. See the <a href="../privacy-policy/#ads">Privacy Policy</a> for how ads use information.
+        </p>
+
+        <h2 class="sec" id="progress"><span class="n">10.</span><span>Your progress</span></h2>
+        <p>
+          Your progress is saved only on your phone. There's no account or cloud save, so if you uninstall the game, clear
+          its data, reset or lose your phone, your progress, coins, gems and levels are lost, and we can't bring them back.
+          One-time purchases come back through Google Play (section 8).
+        </p>
+
+        <h2 class="sec" id="fair-play"><span class="n">11.</span><span>Fair play</span></h2>
+        <p>Please don't:</p>
+        <ul>
+          <li>use cheats, hacks, bots, memory editors, modified (modded) or unofficial versions of the game;</li>
+          <li>exploit bugs to get coins, gems, items or ad rewards, or interfere with ads or purchases;</li>
+          <li>get items or currency in any way other than playing the game as intended or buying them through Google Play;</li>
+          <li>sell, buy or trade accounts, saves, items or currency outside the game; or</li>
+          <li>use the game for anything illegal, fraudulent, abusive or harmful.</li>
+        </ul>
+        <p>If you find a bug, please tell us instead of using it.</p>
+
+        <h2 class="sec" id="updates"><span class="n">12.</span><span>Updates and changes to the game</span></h2>
+        <p>
+          We regularly update Horde Hunter. We may add, change or remove features, content, chapters, items, prices, rewards
+          and difficulty, and we may stop offering the game. Some updates may be needed to keep playing. If we stop
+          offering the game, we'll try to tell you in advance where reasonably possible. The game needs an internet
+          connection for ads, purchases and some features.
+        </p>
+
+        <h2 class="sec" id="privacy"><span class="n">13.</span><span>Privacy</span></h2>
+        <p>
+          Our <a href="../privacy-policy/">Privacy Policy</a> explains what information the game handles and your choices.
+        </p>
+
+        <h2 class="sec" id="services"><span class="n">14.</span><span>Third-party services</span></h2>
+        <p>
+          The game uses services from Google (Google Play, Google Play Billing, Google AdMob and Firebase). Their own terms
+          and privacy policies apply to them, and we're not responsible for how they work or for any outage they have.
+        </p>
+
+        <h2 class="sec" id="warranty"><span class="n">15.</span><span>No warranty</span></h2>
+        <p>
+          As far as the law allows, the game is provided <strong>"as is" and "as available"</strong>. We don't promise it
+          will be error-free, always available, work on every device, or be right for a particular purpose. This doesn't
+          remove any guarantee or consumer protection that the law says can't be removed.
+        </p>
+
+        <h2 class="sec" id="liability"><span class="n">16.</span><span>Limits on liability</span></h2>
+        <p>
+          As far as the law allows, we're not liable for indirect, incidental, special or consequential damages, or for
+          lost data, progress, virtual items, profits or opportunities, from using or not being able to use the game.
+        </p>
+        <p>
+          Where liability can be limited but not excluded, our total liability is limited to what you paid for purchases
+          in the game in the 12 months before the problem happened. This doesn't apply where the law forbids it, for
+          example for death or personal injury caused by negligence, or fraud.
+        </p>
+
+        <h2 class="sec" id="ending"><span class="n">17.</span><span>Ending these terms</span></h2>
+        <p>
+          You can stop playing and uninstall the game at any time. We may suspend or end your license if you seriously or
+          repeatedly break these terms, for example by cheating or copying our content, or where the law requires it.
+          Sections 4, 5, 7, 8, 15, 16, 19 and 20 continue after these terms end.
+        </p>
+
+        <h2 class="sec" id="changes"><span class="n">18.</span><span>Changes to these terms</span></h2>
+        <p>
+          We may update these terms when the game or the law changes. We'll post the new version on this page with a new
+          date and, for important changes, let you know in the game or on the Google Play page. If you keep playing after
+          changes take effect, you accept the updated terms.
+        </p>
+
+        <h2 class="sec" id="law"><span class="n">19.</span><span>Governing law and disputes</span></h2>
+        <p>
+          These terms are governed by the laws of the Republic of Armenia. If you have a problem, please message us first;
+          most issues can be solved quickly. Any dispute that can't be solved will go to the courts of Armenia. If you are a
+          consumer living elsewhere, you also keep the protection of the mandatory laws of your country and may bring a
+          claim in your local courts where the law allows.
+        </p>
+
+        <h2 class="sec" id="general"><span class="n">20.</span><span>General</span></h2>
+        <ul>
+          <li><strong>If part of these terms doesn't apply,</strong> the rest still does.</li>
+          <li><strong>No waiver:</strong> if we don't enforce a part of these terms right away, we can still enforce it later.</li>
+          <li><strong>Transfer:</strong> we may transfer these terms to someone who takes over the game. You may not transfer them.</li>
+          <li><strong>Entire agreement:</strong> these terms and the Privacy Policy are the whole agreement between you and us about the game.</li>
+          <li><strong>Language:</strong> if these terms are translated, the English version applies where the law allows.</li>
+        </ul>
+
+        <h2 class="sec" id="contact"><span class="n">21.</span><span>Contact us</span></h2>
+        <p>
+          Questions, a problem with a purchase, or a copyright concern? Tap the chat button in the bottom corner, or email
+          <a href="mailto:support.artyomblack@gmail.com">support.artyomblack@gmail.com</a>.
+        </p>
+        <div class="contact">
+          <p><strong>artyom black (Artyom Sarkisyan)</strong><br />Grigor Lusavorich 10, Noyakert 0613, Armenia<br /><a href="mailto:support.artyomblack@gmail.com">support.artyomblack@gmail.com</a></p>
+          <button class="btn" type="button" data-open-chat>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+            Message us
+          </button>
         </div>
 
-        <div class="summary">
-          <div class="triple">
-            <div class="card">
-              <span class="label">App</span>
-              <div class="value">Tunnel Ride</div>
-            </div>
-            <div class="card">
-              <span class="label">Effective date</span>
-              <div class="value" id="effective-date">April 19, 2026</div>
-            </div>
-          </div>
-
-          <div class="card contact-card">
-            <div>
-              <span class="label">Contact</span>
-              <div class="value">Questions?</div>
-            </div>
-            <a class="button" href="https://mail.google.com/mail/u/0/?to=support.artyomblack@gmail.com&amp;tf=cm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="openEmailLink(event, this.href)">Send email</a>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <main class="main">
-      <div class="doc-view" id="privacy-view"></div>
-
-      <div class="doc-view active" id="terms-view">
-        <nav class="toc" aria-label="Terms of Service table of contents">
-          <h2>Contents</h2>
-          <a href="#terms-overview">1. Acceptance of Terms</a>
-          <a href="#license">2. Limited License</a>
-          <a href="#ownership">3. Ownership and Intellectual Property</a>
-          <a href="#pixabay">4. Music and Sound Attribution</a>
-          <a href="#restrictions">5. Restrictions on Use</a>
-          <a href="#services">6. Ads, Third-Party Services, and Internet Use</a>
-          <a href="#disclaimer">7. Disclaimer</a>
-          <a href="#liability">8. Limitation of Liability</a>
-          <a href="#terms-changes">9. Changes to These Terms</a>
-          <a href="#terms-contact">10. Contact</a>
-        </nav>
-
-        <article class="content">
-          <section id="terms-overview">
-            <h2>1. Acceptance of Terms</h2>
-            <p>
-              These Terms of Service govern your access to and use of <strong>Tunnel Ride</strong> (the “Game”). By downloading,
-              installing, accessing, or playing the Game, you agree to these Terms.
-            </p>
-            <p>
-              If you do not agree to these Terms, do not use the Game.
-            </p>
-          </section>
-
-          <section id="license">
-            <h2>2. Limited License</h2>
-            <p>
-              You are granted a limited, non-exclusive, non-transferable, revocable license to use the Game for personal,
-              non-commercial entertainment purposes only, subject to these Terms.
-            </p>
-          </section>
-
-          <section id="ownership">
-            <h2>3. Ownership and Intellectual Property</h2>
-            <p>
-              Except where third-party assets are used under their own licenses, the Game’s design, gameplay concept, visual work,
-              code, text, branding, and original creative content are owned by the developer of Tunnel Ride.
-            </p>
-            <p>
-              You may not copy, reproduce, republish, upload, distribute, sell, modify, reverse engineer, create derivative works from,
-              or otherwise take or use the Game or its original content without prior written permission from the developer.
-            </p>
-            <div class="note">
-              In simple words: the game and its original work are not free for others to take, reuse, or claim as their own without permission.
-            </div>
-          </section>
-
-          <section id="pixabay">
-            <h2>4. Music and Sound Attribution</h2>
-            <p>
-              Certain music and sound effects used in the Game come from <strong>Pixabay</strong> or other third-party sources allowed by their respective licenses.
-            </p>
-            <p>
-              Those third-party assets remain subject to their own license terms and ownership. Nothing in these Terms transfers ownership of those assets to users of the Game.
-            </p>
-          </section>
-
-          <section id="restrictions">
-            <h2>5. Restrictions on Use</h2>
-            <p>You agree not to:</p>
-            <ul>
-              <li>use the Game in a way that violates applicable law,</li>
-              <li>copy or redistribute the Game without permission,</li>
-              <li>commercialize, resell, rent, lease, or sublicense the Game without permission,</li>
-              <li>remove or alter copyright, attribution, branding, or proprietary notices,</li>
-              <li>attempt to interfere with the Game’s operation, connected services, or advertising functionality, or</li>
-              <li>misrepresent the Game, its assets, or its ownership as your own.</li>
-            </ul>
-          </section>
-
-          <section id="services">
-            <h2>6. Ads, Third-Party Services, and Internet Use</h2>
-            <p>
-              The Game may require an internet connection in order to start or function properly. The Game may also use third-party services,
-              including platform services, analytics, or advertising services such as Google Play services and Google AdMob / Google Mobile Ads.
-            </p>
-            <p>
-              Your use of those third-party services may also be subject to their own terms, privacy policies, and technical requirements.
-            </p>
-          </section>
-
-          <section id="disclaimer">
-            <h2>7. Disclaimer</h2>
-            <p>
-              The Game is provided on an “as is” and “as available” basis without warranties of any kind, to the fullest extent permitted by law.
-              No guarantee is made that the Game will always be available, error-free, uninterrupted, or compatible with every device, region, or platform configuration.
-            </p>
-          </section>
-
-          <section id="liability">
-            <h2>8. Limitation of Liability</h2>
-            <p>
-              To the fullest extent permitted by law, the developer will not be liable for indirect, incidental, special, consequential,
-              or punitive damages, or for loss of data, progress, profits, business, goodwill, or device-related issues arising from or related to use of the Game.
-            </p>
-          </section>
-
-          <section id="terms-changes">
-            <h2>9. Changes to These Terms</h2>
-            <p>
-              These Terms of Service may be updated from time to time. If changes are made, the updated version will be posted on this page
-              together with a revised effective date.
-            </p>
-          </section>
-
-          <section id="terms-contact">
-            <h2>10. Contact</h2>
-            <p>If you have questions about these Terms of Service, you can contact the developer here:</p>
-            <div class="contact-box">
-              <a class="email" href="https://mail.google.com/mail/u/0/?to=support.artyomblack@gmail.com&amp;tf=cm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="openEmailLink(event, this.href)">support.artyomblack@gmail.com</a>
-            </div>
-          </section>
-        </article>
-      </div>
+        <footer class="site-foot">
+          <p>© 2026 Horde Hunter by artyom black. All rights reserved, except third-party materials used under their own licenses (see <a href="../credits/">Credits</a>).</p>
+        </footer>
+      </article>
     </main>
-
-    <p class="footer">© 2026 Tunnel Ride</p>
   </div>
-  <script>
-    function openEmailLink(event, gmailUrl) {
-      event.preventDefault();
-      const fallbackUrl = "mailto:support.artyomblack@gmail.com";
-      const newTab = window.open(gmailUrl, "_blank", "noopener,noreferrer");
-      if (!newTab) {
-        window.location.href = fallbackUrl;
-      }
-    }
 
-    const docs = {
-      privacy: {
-        eyebrow: 'Tunnel Ride • Privacy Policy',
-        heading: 'Privacy Policy',
-        title: 'Tunnel Ride — Privacy Policy',
-        date: 'March 30, 2026'
-      },
-      terms: {
-        eyebrow: 'Tunnel Ride • Terms of Service',
-        heading: 'Terms of Service',
-        title: 'Tunnel Ride — Terms of Service',
-        date: 'April 19, 2026'
-      }
-    };
+  <button class="chat-fab" id="chatFab" type="button" aria-controls="chat" aria-expanded="false" aria-label="Message us"><svg class="bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.8"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 
-    function setActiveDoc(doc) {
-      const isTerms = doc === 'terms';
-      document.getElementById('privacy-view').classList.toggle('active', !isTerms);
-      document.getElementById('terms-view').classList.toggle('active', isTerms);
-      document.getElementById('privacy-toggle').classList.toggle('active', !isTerms);
-      document.getElementById('terms-toggle').classList.toggle('active', isTerms);
-      document.getElementById('hero-eyebrow').textContent = docs[doc].eyebrow;
-      document.getElementById('hero-heading').textContent = docs[doc].heading;
-      document.getElementById('effective-date').textContent = docs[doc].date;
-      document.title = docs[doc].title;
-      window.scrollTo({ top: 0 });
-    }
+  <section class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="chatTitle" aria-hidden="true">
+    <div class="chat-head">
+      <img src="../assets/icon.webp" alt="" width="38" height="38" />
+      <div><b id="chatTitle">Horde Hunter support</b><span>We reply by email</span></div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="chat-log" id="chatLog" aria-live="polite">
+      <div class="msg them">Hi! Ask us anything about the game, a purchase or your privacy. We'll answer by email.</div>
+    </div>
+    <form class="chat-form" id="chatForm" novalidate>
+      <label class="sr" for="chatEmail">Your email</label>
+      <input id="chatEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email, so we can reply" required />
+      <div class="row">
+        <label class="sr" for="chatText">Message</label>
+        <textarea id="chatText" name="message" rows="1" placeholder="Write a message…" required></textarea>
+        <button class="send" id="chatSend" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </div>
+      <input class="hp" id="chatHp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="chat-fine">Sent by FormSubmit to support.artyomblack@gmail.com. See the <a href="../privacy-policy/#contact">Privacy Policy</a>.</p>
+    </form>
+  </section>
 
-    document.getElementById('privacy-toggle').addEventListener('click', function() {
-      location.href = '../privacy-policy/';
-    });
-
-    document.getElementById('terms-toggle').addEventListener('click', function() {
-      location.href = '../terms-of-service/';
-    });
-
-    setActiveDoc('terms');
-  </script>
+  <script src="../assets/legal.js?v=1"></script>
 </body>
 </html>
