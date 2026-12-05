@@ -1,27 +1,88 @@
 {
-  "name": "Tunnel Ride",
+  "name": "Horde Hunter",
   "kind": "Game",
   "genre": "Action",
-  "subtitle": "Survival Shooter",
-  "line": "Fly your drill up through the tunnels, dodge the rocks, shoot through walls and beat what lives down there.",
-  "color": "#f77205",
+  "subtitle": "Zombie Survival Shooter",
+  "line": "Cute heroes vs. zombie hordes! Move, and your hero aims and fires. Grab the blue gems, pick new powers and survive 50 chapters and Endless mode.",
+  "color": "#f76707",
   "googlePlay": "https://play.google.com/store/apps/details?id=com.artyomblackgames.tunnelride",
   "icon": "icon.webp",
   "poster": "poster.jpg",
   "video": "gameplay.mp4",
-  "facts": [
-    "Swipe left or right to change lanes",
-    "Tap to shoot",
-    "Break the big walls before they reach you",
-    "Collect coins and upgrade your drill in the Garage"
-  ],
-  "gallery": {
-    "title": "Down there",
+  "videoPoster": "gameplay.jpg",
+  "landscape": true,
+  "screens": {
+    "title": "Screenshots",
     "items": [
-      {"image": "pebble_imp.webp", "name": "Nib"},
-      {"image": "tunnel_biter.webp", "name": "Bite"},
-      {"image": "boss_rock_guardian.webp", "name": "Rust"}
+      {
+        "image": "screen_home.webp",
+        "name": "Home"
+      },
+      {
+        "image": "screen_heroes.webp",
+        "name": "Heroes"
+      },
+      {
+        "image": "screen_guns.webp",
+        "name": "Guns"
+      },
+      {
+        "image": "screen_pets.webp",
+        "name": "Pets"
+      }
     ]
   },
-  "oldIds": ["tunnel"]
+  "facts": [
+    "Move with one finger, your hero aims and shoots by itself",
+    "Collect blue gems and pick 1 of 3 new powers each level",
+    "Dash, throw grenades and gas, or call in an air strike",
+    "Beat each chapter's special zombie, then survive Endless mode",
+    "Rank up and unlock new heroes, guns and pets"
+  ],
+  "chips": [
+    "13 heroes",
+    "19 guns",
+    "9 pets",
+    "50 chapters",
+    "10 worlds",
+    "Endless mode",
+    "Bosses",
+    "Air strikes",
+    "30 ranks",
+    "Daily rewards",
+    "Lucky Spin",
+    "Free to play"
+  ],
+  "gallery": {
+    "title": "Meet the squad",
+    "items": [
+      {
+        "image": "hh_luna.webp",
+        "name": "Pop Star Luna"
+      },
+      {
+        "image": "hh_freya.webp",
+        "name": "Valkyrie Freya"
+      },
+      {
+        "image": "hh_mech.webp",
+        "name": "Mech Trooper"
+      },
+      {
+        "image": "hh_ninja.webp",
+        "name": "Cyber Ninja"
+      },
+      {
+        "image": "hh_unicorn.webp",
+        "name": "Rainbow Unicorn"
+      },
+      {
+        "image": "hh_dragon.webp",
+        "name": "Baby Dragon"
+      }
+    ]
+  },
+  "oldIds": [
+    "tunnel"
+  ]
 }

@@ -58,6 +58,9 @@ To hide an app, remove it from `apps.json`. To reorder apps, reorder the list.
 | `googlePlay` | no | Google Play link; without it the app shows "Coming soon" |
 | `comingSoon` | no | `true` to show a "Coming soon" badge |
 | `icon`, `poster`, `video` | | File names in `assets/` |
+| `landscape` | no | `true` for a sideways (horizontal) game: the video plays in a horizontal phone frame on the card and on the app page |
+| `videoPoster` | no | Still image shown before the video loads (use a landscape image for landscape games) |
+| `screens` | no | Screenshots shown under the video, in order: `{"title": "Screenshots", "items": [{"image": "home.webp", "name": "Home"}]}` |
 | `facts` | no | List shown as "How it plays" |
 | `chips` | no | Short tags shown as "Inside" |
 | `gallery` | no | Images with names (see `horde-hunter/assets/info.json`) |

@@ -61,10 +61,13 @@ async function loadApps(){
       const i=await r.json();if(!i.name)throw new Error("info.json has no name");
       return {...i,id:slug.replace(/\/$/,""),base,kind:i.kind==="App"?"App":"Game",
         icon:abs(base,i.icon||"icon.webp"),poster:abs(base,i.poster||"poster.jpg"),video:abs(base,i.video),
+        // "landscape": true = a sideways game: its video is shown in a horizontal phone frame.
+        land:i.landscape===true,vposter:abs(base,i.videoPoster||i.poster||"poster.jpg"),
         // Real pages: /app-name/privacy-policy/ and /app-name/terms-of-service/. Set "privacy"/"terms" to false to hide a link.
         privacy:i.privacy===false?"":i.privacy?abs(folder,i.privacy):folder+"privacy-policy/",
         terms:i.terms===false?"":i.terms?abs(folder,i.terms):folder+"terms-of-service/",
         gallery:i.gallery&&{...i.gallery,items:(i.gallery.items||[]).map(g=>({...g,image:abs(base,g.image)}))},
+        screens:i.screens&&{...i.screens,items:(i.screens.items||[]).map(g=>({...g,image:abs(base,g.image)}))},
         url:p=>abs(base,p)};
     }catch(e){console.warn(`Skipping "${slug}": could not read ${base}info.json`,e);return null;}
   }));
@@ -81,9 +84,9 @@ function render(kind,anim){
   list=APPS.filter(a=>a.kind===kind);
   const h=$("#title");h.innerHTML=`<span>${kind==="Game"?"Games":"Apps"}</span>`;h.classList.remove("swap");void h.offsetWidth;if(anim)h.classList.add("swap");
   $("#count").textContent=plural(list.length,kind==="Game"?"game":"app");
-  track.innerHTML=list.map((a,i)=>`<button class="card enter" data-id="${esc(a.id)}" style="--i:${Math.min(i,8)}" aria-label="Open ${esc(a.name)}">
+  track.innerHTML=list.map((a,i)=>`<button class="card enter${a.land?" land":""}" data-id="${esc(a.id)}" style="--i:${Math.min(i,8)}" aria-label="Open ${esc(a.name)}">
     <img class="poster" src="${esc(a.poster)}" alt="" ${i>2?'loading="lazy"':""}>
-    ${a.video?`<video muted loop playsinline preload="${i===0?"auto":"none"}" poster="${esc(a.poster)}" src="${esc(a.video)}"></video>`:""}
+    ${a.video?(a.land?`<span class="lframe"><video muted loop playsinline preload="${i===0?"auto":"none"}" poster="${esc(a.vposter)}" src="${esc(a.video)}"></video></span>`:`<video muted loop playsinline preload="${i===0?"auto":"none"}" poster="${esc(a.poster)}" src="${esc(a.video)}"></video>`):""}
     <span class="grad"></span>
     ${a.comingSoon?`<span class="chip soon">Coming soon</span>`:""}
     <span class="meta"><img class="ic" src="${esc(a.icon)}" alt="" ${i>2?'loading="lazy"':""}><span class="tx"><b>${esc(a.name)}</b><small>${esc(a.comingSoon?a.genre+" · Coming soon":(a.subtitle||a.genre))}</small></span><span class="go">${ARROW}</span></span>
@@ -153,6 +156,8 @@ const defaultWorld=a=>`<div class="pw pw-default" style="--accent:${esc(a.color|
 const defaultOpening=a=>`<div class="dflt" style="--accent:${esc(a.color||"#ffffff")}"></div>`;
 function extra(a){
   let h="",d=7;
+  // "screens": screenshots under the video, in the order given (swipe sideways).
+  if(a.screens&&a.screens.items.length)h+=`<div class="blk rv" style="--d:${d++}"><h3>${esc(a.screens.title||"Screenshots")}</h3><div class="shots${a.land?" land":""}">${a.screens.items.map(g=>`<figure><img src="${esc(g.image)}" alt="${esc(g.name||"")}" loading="lazy">${g.name?`<figcaption>${esc(g.name)}</figcaption>`:""}</figure>`).join("")}</div></div>`;
   if(a.facts&&a.facts.length)h+=`<div class="blk rv" style="--d:${d++}"><h3>${esc(a.factsTitle||"How it plays")}</h3><ul class="facts">${a.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`;
   if(a.chips&&a.chips.length)h+=`<div class="blk rv" style="--d:${d++}"><h3>${esc(a.chipsTitle||"Inside")}</h3><div class="chips">${a.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div>`;
   if(a.gallery&&a.gallery.items.length)h+=`<div class="blk rv" style="--d:${d++}"><h3>${esc(a.gallery.title||"Gallery")}</h3><div class="gallery">${a.gallery.items.map((g,i)=>`<figure style="--i:${i}"><img src="${esc(g.image)}" alt="" loading="lazy">${esc(g.name||"")}</figure>`).join("")}</div></div>`;
@@ -172,7 +177,7 @@ async function openApp(id,card){
     <div class="phead"><p class="lbl rv" style="--d:0">${esc(a.kind)} · ${esc(a.genre)}</p><h2 class="rv" style="--d:1">${esc(a.name)}</h2>${a.subtitle?`<p class="sub rv" style="--d:2">${esc(a.subtitle)}</p>`:""}
      ${a.line?`<p class="line rv" style="--d:3">${esc(a.line)}</p>`:""}
      ${a.comingSoon||!a.googlePlay?`<span class="cta soon rv" style="--d:4">Coming soon to Google Play</span>`:`<a class="cta rv" style="--d:4" href="${esc(a.googlePlay)}" target="_blank" rel="noopener">${PLAY}Get it on Google Play</a>`}</div>
-    <div class="blk rv" style="--d:5"><h3>${a.kind==="Game"?"Gameplay":"Inside the app"}</h3><div class="device">${a.video?`<video muted loop playsinline autoplay preload="auto" poster="${esc(a.poster)}" src="${esc(a.video)}"></video>`:`<img src="${esc(a.poster)}" alt="">`}</div></div>
+    <div class="blk rv" style="--d:5"><h3>${a.kind==="Game"?"Gameplay":"Inside the app"}</h3><div class="device${a.land?" land":""}">${a.video?`<video muted loop playsinline autoplay preload="auto" poster="${esc(a.land?a.vposter:a.poster)}" src="${esc(a.video)}"></video>`:`<img src="${esc(a.poster)}" alt="">`}</div></div>
     ${extra(a)}
     ${a.privacy||a.terms?`<div class="legal rv" style="--d:10">${a.privacy?`<a href="${esc(a.privacy)}">Privacy policy</a>`:""}${a.terms?`<a href="${esc(a.terms)}">Terms of service</a>`:""}</div>`:""}
     <div class="pft">© ${new Date().getFullYear()} Artyom Black</div>
@@ -228,6 +233,7 @@ function swipeClose(sc){let y0=null,dy=0;
 function intro(){const el=$("#intro");if(reduce){el.classList.add("done");return;}el.classList.add("run");setTimeout(bolt,1750);setTimeout(()=>el.classList.add("done"),2500);}
 // Extra help for visitors inside TikTok's built-in browser.
 addTag("script",{src:U("assets/in-app.js"),async:true});
+addTag("script",{src:U("assets/chat.js"),async:true}); // support chat (bottom-right)
 const landing=slugFromPath()||decodeURIComponent(location.hash.slice(1));
 if(landing){$("#intro").classList.add("done");}else intro();
 loadApps().then(apps=>{

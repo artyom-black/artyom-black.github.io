@@ -1,14 +1,36 @@
-/* Tunnel Ride only. Every rule starts with [data-app="horde-hunter"] so it can't affect other apps. */
-[data-app="horde-hunter"] .tr-world{background:#2a170a}
-[data-app="horde-hunter"] .tr-dig{position:absolute;left:0;right:0;top:0;height:200%;background:url(ground.webp) repeat-y;background-size:100% 50%;animation:tr-dig 6s linear infinite}
-@keyframes tr-dig{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-[data-app="horde-hunter"] .tr-drill{position:absolute;inset:0;overflow:hidden;opacity:0}
-[data-app="horde-hunter"].opening .tr-drill{animation:tr-layer 1.25s forwards}
-@keyframes tr-layer{0%,70%{opacity:1}100%{opacity:0}}
-[data-app="horde-hunter"] .tr-drill .tr-dig{animation-duration:.9s}
-[data-app="horde-hunter"] .tr-rk{position:absolute;left:50%;top:110%;width:96px;transform:translateX(-50%)}
-[data-app="horde-hunter"].opening .tr-rk{animation:tr-up .55s .1s cubic-bezier(.5,0,.9,.6) forwards}
-@keyframes tr-up{to{top:-40%}}
-[data-app="horde-hunter"] .tr-ck{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);background:#7a4a22;border:2px solid #2b1608;border-radius:30%;opacity:0}
-[data-app="horde-hunter"].opening .tr-ck{animation:tr-burst .8s .38s var(--out) forwards}
-@keyframes tr-burst{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(220deg)}}
+/* Horde Hunter only. Every rule starts with [data-app="horde-hunter"] so it can't affect other apps. */
+[data-app="horde-hunter"] .hh-world{background:#0c0a14;overflow:hidden}
+[data-app="horde-hunter"] .hh-bg{position:absolute;inset:-6%;background:url(background.webp) center/cover;animation:hh-drift 22s ease-in-out infinite alternate}
+@keyframes hh-drift{from{transform:scale(1.05) translateY(0)}to{transform:scale(1.15) translateY(-3%)}}
+[data-app="horde-hunter"] .hh-world::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(247,103,7,.18),transparent 55%),linear-gradient(180deg,rgba(12,10,20,.2),rgba(12,10,20,.85) 70%)}
+[data-app="horde-hunter"] .hh-rain,[data-app="horde-hunter"] .hh-tracers,[data-app="horde-hunter"] .hh-gems{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+[data-app="horde-hunter"] .hh-rain i{position:absolute;top:-80px;left:var(--x);width:2px;height:var(--h);background:linear-gradient(transparent,rgba(170,200,255,.55));transform:rotate(14deg);animation:hh-rain var(--t) linear var(--dl) infinite}
+@keyframes hh-rain{to{transform:translate(-30vh,115vh) rotate(14deg)}}
+[data-app="horde-hunter"] .hh-tracers i{position:absolute;top:var(--y);left:50%;width:70px;height:5px;border-radius:5px;background:linear-gradient(90deg,rgba(255,179,71,0),#ffb347 40%,#fff3bf);box-shadow:0 0 10px rgba(255,170,60,.8);opacity:0;transform:rotate(var(--a)) scaleX(var(--dir));animation:hh-shot var(--t) linear var(--dl) infinite}
+@keyframes hh-shot{0%{opacity:0;translate:calc(-70vw * var(--dir)) 0}4%{opacity:1}14%{opacity:1;translate:calc(70vw * var(--dir)) 0}15%,100%{opacity:0;translate:calc(70vw * var(--dir)) 0}}
+[data-app="horde-hunter"] .hh-gems i{position:absolute;bottom:-30px;left:var(--x);width:var(--s);height:var(--s);background:linear-gradient(135deg,#d0ebff,#4dabf7 55%,#1c7ed6);transform:rotate(45deg);box-shadow:0 0 12px rgba(77,171,247,.8);opacity:.75;animation:hh-gem var(--t) linear var(--dl) infinite}
+@keyframes hh-gem{to{transform:translateY(-115vh) rotate(405deg)}}
+
+/* opening */
+[data-app="horde-hunter"] .hh-open{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+[data-app="horde-hunter"] .hh-flash{position:absolute;inset:0;background:#0c0a14 url(background.webp) center/cover;clip-path:circle(0 at var(--cx,50%) var(--cy,50%))}
+[data-app="horde-hunter"].opening .hh-flash{animation:hh-bloom .7s var(--ease) forwards,hh-fade .5s 1.15s forwards}
+@keyframes hh-bloom{to{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}}
+@keyframes hh-fade{to{opacity:0}}
+[data-app="horde-hunter"] .hh-ring{position:absolute;left:var(--cx,50%);top:var(--cy,50%);width:40px;height:40px;border-radius:50%;border:6px solid #ffd43b;box-shadow:0 0 30px #ff922b,inset 0 0 20px #fff3bf;opacity:0;transform:translate(-50%,-50%)}
+[data-app="horde-hunter"].opening .hh-ring{animation:hh-ring .6s .18s var(--out) forwards}
+@keyframes hh-ring{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(9)}}
+[data-app="horde-hunter"] .hh-tr{position:absolute;left:var(--cx,50%);top:var(--cy,50%);width:64px;height:6px;border-radius:6px;background:linear-gradient(90deg,rgba(255,179,71,0),#ffb347 45%,#fff3bf);box-shadow:0 0 12px rgba(255,170,60,.9);opacity:0;transform-origin:0 50%;transform:rotate(var(--an)) translateX(20px)}
+[data-app="horde-hunter"].opening .hh-tr{animation:hh-tr .55s calc(.2s + var(--dl)) cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes hh-tr{0%{opacity:1;transform:rotate(var(--an)) translateX(20px)}80%{opacity:1}100%{opacity:0;transform:rotate(var(--an)) translateX(var(--r))}}
+[data-app="horde-hunter"] .hh-gm{position:absolute;left:var(--cx,50%);top:var(--cy,50%);width:var(--s);height:var(--s);background:linear-gradient(135deg,#d0ebff,#4dabf7 55%,#1c7ed6);box-shadow:0 0 12px rgba(77,171,247,.9);opacity:0}
+[data-app="horde-hunter"].opening .hh-gm{animation:hh-gm 1.1s .25s var(--out) forwards}
+@keyframes hh-gm{0%{opacity:1;transform:translate(-50%,-50%) rotate(45deg) scale(.3)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rt)) scale(1)}}
+[data-app="horde-hunter"] .hh-hero{position:absolute;bottom:-6%;width:min(52vw,260px);opacity:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+[data-app="horde-hunter"] .hh-l{left:-4%}
+[data-app="horde-hunter"] .hh-r{right:-4%}
+[data-app="horde-hunter"].opening .hh-l{animation:hh-jumpl 1.2s .3s var(--out) forwards}
+[data-app="horde-hunter"].opening .hh-r{animation:hh-jumpr 1.2s .38s var(--out) forwards}
+@keyframes hh-jumpl{0%{opacity:0;transform:translate(-40%,60%) rotate(-12deg)}35%{opacity:1;transform:translate(0,0) rotate(-4deg)}75%{opacity:1;transform:translate(0,0) rotate(-4deg)}100%{opacity:0;transform:translate(-20%,20%) rotate(-8deg)}}
+@keyframes hh-jumpr{0%{opacity:0;transform:translate(40%,60%) rotate(12deg)}35%{opacity:1;transform:translate(0,0) rotate(4deg)}75%{opacity:1;transform:translate(0,0) rotate(4deg)}100%{opacity:0;transform:translate(20%,20%) rotate(8deg)}}
+@media (prefers-reduced-motion: reduce){[data-app="horde-hunter"] .hh-rain,[data-app="horde-hunter"] .hh-tracers,[data-app="horde-hunter"] .hh-gems{display:none}}
