@@ -31,11 +31,18 @@
   /* ---------- highlight the section being read ---------- */
   const links = [...document.querySelectorAll(".toc a")];
   const heads = links.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  /* Keep the highlighted item visible in the side menu by scrolling only the menu.
+     (scrollIntoView would also move the page and cancel the jump to the section.) */
+  function keepInMenu(a) {
+    const box = side.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (r.top < box.top + 8) side.scrollTop -= box.top + 8 - r.top;
+    else if (r.bottom > box.bottom - 8) side.scrollTop += r.bottom - (box.bottom - 8);
+  }
   function mark(id) {
     links.forEach(a => {
       const on = a.hash === "#" + id;
       a.classList.toggle("on", on);
-      if (on) { a.setAttribute("aria-current", "location"); if (!mobile.matches) a.scrollIntoView({ block: "nearest" }); }
+      if (on) { a.setAttribute("aria-current", "location"); if (!mobile.matches) keepInMenu(a); }
       else a.removeAttribute("aria-current");
     });
   }
