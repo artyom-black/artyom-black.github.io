@@ -154,10 +154,25 @@ requestAnimationFrame(loop);
 const page=$("#page");let cur=null,srcCard=null,busy=false,pushed=false;
 const defaultWorld=a=>`<div class="pw pw-default" style="--accent:${esc(a.color||"#ffffff")};--poster:url('${esc(a.poster)}')"></div>`;
 const defaultOpening=a=>`<div class="dflt" style="--accent:${esc(a.color||"#ffffff")}"></div>`;
+// Screenshot row: swipe on phones, drag with the mouse, or use the arrows.
+function shotsRow(w){
+  const row=w.querySelector(".shots"),prev=w.querySelector(".prev"),next=w.querySelector(".next");
+  const step=()=>{const f=row.querySelector("figure");return f?f.getBoundingClientRect().width+12:row.clientWidth;};
+  const upd=()=>{prev.disabled=row.scrollLeft<=4;next.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;};
+  prev.addEventListener("click",()=>row.scrollBy({left:-step(),behavior:"smooth"}));
+  next.addEventListener("click",()=>row.scrollBy({left:step(),behavior:"smooth"}));
+  row.addEventListener("scroll",upd,{passive:true});requestAnimationFrame(upd);
+  let x0=null,s0=0,moved=false;
+  row.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;x0=e.clientX;s0=row.scrollLeft;moved=false;row.classList.add("drag");row.setPointerCapture(e.pointerId);});
+  row.addEventListener("pointermove",e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>3)moved=true;row.scrollLeft=s0-dx;});
+  const end=()=>{if(x0==null)return;x0=null;row.classList.remove("drag");const s=step(),i=Math.round(row.scrollLeft/s);row.scrollTo({left:i*s,behavior:"smooth"});};
+  row.addEventListener("pointerup",end);row.addEventListener("pointercancel",end);
+  row.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();}},true);
+}
 function extra(a){
   let h="",d=7;
   // "screens": screenshots under the video, in the order given (swipe sideways).
-  if(a.screens&&a.screens.items.length)h+=`<div class="blk rv" style="--d:${d++}"><h3>${esc(a.screens.title||"Screenshots")}</h3><div class="shots${a.land?" land":""}">${a.screens.items.map(g=>`<figure><img src="${esc(g.image)}" alt="${esc(g.name||"")}" loading="lazy">${g.name?`<figcaption>${esc(g.name)}</figcaption>`:""}</figure>`).join("")}</div></div>`;
+  if(a.screens&&a.screens.items.length)h+=`<div class="blk rv" style="--d:${d++}"><h3>${esc(a.screens.title||"Screenshots")}</h3><div class="shotsw"><button class="sarr prev" type="button" aria-label="Previous screenshot">${BACK}</button><button class="sarr next" type="button" aria-label="Next screenshot">${ARROW}</button><div class="shots${a.land?" land":""}">${a.screens.items.map(g=>`<figure><img src="${esc(g.image)}" alt="${esc(g.name||"")}" loading="lazy">${g.name?`<figcaption>${esc(g.name)}</figcaption>`:""}</figure>`).join("")}</div></div></div>`;
   if(a.facts&&a.facts.length)h+=`<div class="blk rv" style="--d:${d++}"><h3>${esc(a.factsTitle||"How it plays")}</h3><ul class="facts">${a.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`;
   if(a.chips&&a.chips.length)h+=`<div class="blk rv" style="--d:${d++}"><h3>${esc(a.chipsTitle||"Inside")}</h3><div class="chips">${a.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div>`;
   if(a.gallery&&a.gallery.items.length)h+=`<div class="blk rv" style="--d:${d++}"><h3>${esc(a.gallery.title||"Gallery")}</h3><div class="gallery">${a.gallery.items.map((g,i)=>`<figure style="--i:${i}"><img src="${esc(g.image)}" alt="" loading="lazy">${esc(g.name||"")}</figure>`).join("")}</div></div>`;
@@ -182,6 +197,7 @@ async function openApp(id,card){
     ${a.privacy||a.terms?`<div class="legal rv" style="--d:10">${a.privacy?`<a href="${esc(a.privacy)}">Privacy policy</a>`:""}${a.terms?`<a href="${esc(a.terms)}">Terms of service</a>`:""}</div>`:""}
     <div class="pft">© ${new Date().getFullYear()} Artyom Black</div>
    </div></div>`;
+  page.querySelectorAll(".shotsw").forEach(shotsRow);
   const pv=page.querySelector(".device video");if(pv){try{pv.currentTime=cvid?cvid.currentTime:0;}catch(e){}pv.play().catch(()=>{});}
   const s=from.getBoundingClientRect(),di=page.querySelector(".picon"),t=di.getBoundingClientRect();
   const tl=page.querySelector(".trans");tl.style.setProperty("--cx",(s.left+s.width/2)+"px");tl.style.setProperty("--cy",(s.top+s.height/2)+"px");
