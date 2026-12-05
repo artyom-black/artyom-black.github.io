@@ -168,6 +168,12 @@ function shotsRow(w){
   const end=()=>{if(x0==null)return;x0=null;row.classList.remove("drag");const s=step(),i=Math.round(row.scrollLeft/s);row.scrollTo({left:i*s,behavior:"smooth"});};
   row.addEventListener("pointerup",end);row.addEventListener("pointercancel",end);
   row.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();}},true);
+  // Keyboard: ← / → move the screenshots while this app page is open (not while typing).
+  document.addEventListener("keydown",e=>{
+    if(!w.isConnected||(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"))return;
+    const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+    e.preventDefault();row.scrollBy({left:(e.key==="ArrowRight"?1:-1)*step(),behavior:"smooth"});
+  });
 }
 function extra(a){
   let h="",d=7;
@@ -249,7 +255,7 @@ function swipeClose(sc){let y0=null,dy=0;
 function intro(){const el=$("#intro");if(reduce){el.classList.add("done");return;}el.classList.add("run");setTimeout(bolt,1750);setTimeout(()=>el.classList.add("done"),2500);}
 // Extra help for visitors inside TikTok's built-in browser.
 addTag("script",{src:U("assets/in-app.js"),async:true});
-addTag("script",{src:U("assets/chat.js"),async:true}); // support chat (bottom-right)
+addTag("script",{src:U("assets/chat.js?v=2"),async:true}); // support chat (bottom-right)
 const landing=slugFromPath()||decodeURIComponent(location.hash.slice(1));
 if(landing){$("#intro").classList.add("done");}else intro();
 loadApps().then(apps=>{
