@@ -3,7 +3,7 @@
   "kind": "Game",
   "genre": "Action",
   "subtitle": "Zombie Survival Shooter",
-  "line": "Cute heroes vs. zombie hordes! Move, and your hero aims and fires. Grab the blue gems, pick new powers and survive 50 chapters and Endless mode.",
+  "line": "Cute heroes vs. zombie hordes! Move, and your hero aims and fires. Grab the blue gems, pick new powers and survive 50 chapters and Survival mode.",
   "color": "#f76707",
   "googlePlay": "https://play.google.com/store/apps/details?id=com.artyomblackgames.tunnelride",
   "icon": "icon.webp",
@@ -15,28 +15,40 @@
     "title": "Screenshots",
     "items": [
       {
-        "image": "screen_home.webp",
-        "name": "Home"
+        "image": "screen_survive.webp",
+        "name": "Survive the horde"
+      },
+      {
+        "image": "screen_autoaim.webp",
+        "name": "Auto-aim"
+      },
+      {
+        "image": "screen_weapons.webp",
+        "name": "19 weapons"
+      },
+      {
+        "image": "screen_powers.webp",
+        "name": "Pick your powers"
       },
       {
         "image": "screen_heroes.webp",
-        "name": "Heroes"
+        "name": "13 heroes"
       },
       {
-        "image": "screen_guns.webp",
-        "name": "Guns"
+        "image": "screen_survival.webp",
+        "name": "Survival mode"
       },
       {
         "image": "screen_pets.webp",
-        "name": "Pets"
+        "name": "9 pets"
       }
     ]
   },
   "facts": [
     "Move with one finger, your hero aims and shoots by itself",
-    "Collect blue gems and pick 1 of 3 new powers each level",
+    "Collect blue gems and pick 1 of 3 new powers each level, up to 5 stars",
     "Dash, throw grenades and gas, or call in an air strike",
-    "Beat each chapter's special zombie, then survive Endless mode",
+    "Beat each chapter's special zombie, then see how long you last in Survival mode",
     "Rank up and unlock new heroes, guns and pets"
   ],
   "chips": [
@@ -45,7 +57,7 @@
     "9 pets",
     "50 chapters",
     "10 worlds",
-    "Endless mode",
+    "Survival mode",
     "Bosses",
     "Air strikes",
     "30 ranks",
