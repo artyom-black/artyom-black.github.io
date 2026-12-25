@@ -77,13 +77,14 @@
           <ul>
             <li>No account and no sign-up.</li>
             <li>The only ads are two optional rewarded ads from Google AdMob on the streak card (+1 freeze and Light it again). They load only when you tap them. There are no full-screen ads.</li>
-            <li>Your answers to the four first-launch questions (age range, starting level, how many kanji you know, new kanji a day) set up your study plan on your phone. Each answer is also counted in Firebase Analytics, without your name or birth date.</li>
+            <li>Your answers to the five first-launch questions (how you heard about the app, age range, starting level, how many kanji you know, new kanji a day) set up your study plan on your phone. Each answer is also counted in Firebase Analytics, without your name or birth date.</li>
             <li>Your progress, settings and lock screen photo are saved on your phone.</li>
             <li>What you draw in the Drawing method and in Kana practice is checked on your phone while you write and isn't saved or sent anywhere.</li>
             <li>If Android backup is on, your phone copies that data into your own Google account backup so you can get it back on a new phone.</li>
             <li>We use Google Firebase Analytics to see how the app is used. It never receives your drawings or your photos.</li>
             <li>The app is used with a Monthly or Yearly subscription (each can start with a free trial) or a one-time Lifetime purchase, all handled by Google Play. We never see your card details.</li>
-            <li>We don't sell your information, and we never see your drawings, photos or answers.</li>
+            <li>If you write to us in the app's support chat, your messages, and any picture you choose to send, come to us with only the app version and an app ID. The app opens your photos only if you tap the picture button there and allow it.</li>
+            <li>We don't sell your information, and we never see your drawings, your answers or any photo you don't send us.</li>
           </ul>
         </section>
 
@@ -102,8 +103,8 @@
               </tr>
               <tr>
                 <td>First-launch answers</td>
-                <td>Your answers to the four first-launch questions: age range (13–17, 18–24, 25–34, 35–44 or 45 or older), starting level (N5–N1), roughly how many kanji you already know, and how many new kanji a day you want; and whether you've seen every first-launch step</td>
-                <td>To set your starting level and daily goal, and to open the purchase page straight away next time if you've already seen every step. The answers are also counted in analytics (section 4)</td>
+                <td>Your answers to the five first-launch questions: how you heard about the app (Google Play Store, Instagram, TikTok, YouTube or Other), age range (13–17, 18–24, 25–34, 35–44 or 45 or older), starting level (N5–N1), roughly how many kanji you already know, and how many new kanji a day you want; whether you've seen every first-launch step and the free sample lesson; and your answer to "Do you know hiragana?"</td>
+                <td>To set your starting level and daily goal, to show the sample lesson only once, to open the purchase page straight away next time if you've already seen every step, and to point you to Kana practice if you can't read hiragana yet. The answers are also counted in analytics (section 4)</td>
                 <td>On your phone, and in your Android backup if it's on. Kept when you reset your progress</td>
               </tr>
               <tr>
@@ -126,7 +127,7 @@
               </tr>
               <tr>
                 <td>Settings</td>
-                <td>App language, dark mode, sound effects, reminder and lock screen settings, the date you accepted these documents, whether you've already seen the update prompt, and the date the app last asked Google Play for its rating card (so it asks at most once every 32 days)</td>
+                <td>App language, dark mode, sound effects, reminder and lock screen settings, the date you accepted these documents, whether you've already seen the update prompt, the last version whose "What's new" you saw, when you last tapped the Home card's rating slide, and the date the app last asked Google Play for its rating card (so it asks at most once every 32 days)</td>
                 <td>To remember your choices</td>
                 <td>On your phone, and in your Android backup if it's on</td>
               </tr>
@@ -152,7 +153,7 @@
                 <td>Support chat in the app (only if you write to us)</td>
                 <td>Your messages and our replies, any picture you choose to send, the app version, and the app instance ID (the same ID Firebase Analytics uses). No name, email or phone number</td>
                 <td>To answer you, to see the problem you show us, and to know which app version you have when something doesn't work</td>
-                <td>On your phone, on our support server (run on Cloudflare), and in our support email inbox (Gmail). Pictures are not kept on the server: they only pass through it to our email</td>
+                <td>On your phone (and in your Android backup if it's on), on our support server (run on Cloudflare), and in our support email inbox (Gmail). Pictures are not kept on the server: they only pass through it to our email. See section 13 for how long</td>
               </tr>
             </tbody>
           </table>
@@ -173,16 +174,37 @@
         <h3>Lock Screen Kanji photo</h3>
         <p>
           If you choose your own background photo, you pick it with Android's built-in photo picker. The app only
-          gets the one photo you pick. It doesn't ask for access to your gallery or storage. The app turns the
+          gets the one photo you pick; Lock Screen Kanji doesn't need access to your gallery. The app turns the
           photo upright, makes it smaller, and saves a copy in its own storage. You can change it any time.
           It's removed when you clear the app's data or uninstall the app (see section 3 about Android backup).
+        </p>
+        <h3>Support chat and pictures</h3>
+        <p>
+          The support chat (the <strong>Help</strong> tab, the Help button on the purchase page, or "Something else" after
+          you close Google Play's payment window) is the only part of the app that sends what you write to us. Each
+          message carries only the app version and the app instance ID (the ID Firebase Analytics uses, so we can see
+          which steps of the app you used when something goes wrong). It never carries your name, email, phone number,
+          progress or purchase details.
+        </p>
+        <p>
+          To send a picture, tap the picture button next to the text box. The first time, Android asks whether I Love Kanji
+          may access your photos; you can allow all photos, only the photos you select (Android 14 and later), or say no.
+          With access, the app shows your photos inside the chat so you can choose one. It reads them only while that gallery
+          is open, and only the picture you choose and send leaves your phone. Before sending, the app turns it upright and
+          makes it smaller. A copy stays in the chat on your phone. On our server the picture isn't stored: it's attached
+          to the email we receive, and the server deletes the conversation 2 years after its last message.
+          You can turn photo access off at any time in your phone's settings (Apps → I Love Kanji → Permissions).
+        </p>
+        <p>
+          Please don't send pictures or messages that show passwords, payment card numbers, other people's private
+          information, or anything you don't want us to see.
         </p>
 
         <h2 class="sec" id="android-backup"><span class="n">3.</span><span>Android backup</span></h2>
         <p>
           The app allows Android's built-in <strong>Auto Backup</strong>. If backup is turned on for your phone,
           Android copies the app's data about once a day to the backup in <strong>your own Google account</strong>.
-          This includes your progress, settings, lock screen photo and purchase receipts. It's stored as
+          This includes your progress, settings, lock screen photo, support chat and the pictures you sent in it, and purchase receipts. It's stored as
           hidden app data, not as files in your Google Drive, and we can't open it.
         </p>
         <p>
@@ -200,11 +222,11 @@
         <p>The app sends events like these:</p>
         <ul>
           <li><strong>Learning:</strong> starting or finishing a JLPT level, N5 milestones, opening Flashcards, Quiz, Build from radicals or Drawing (and the first time you try each one), finishing a lesson with one of them, opening one method's reviews, finishing every kanji in a level (and the celebration screen for it) and moving on to the next one, opening Kana practice, writing your first kana, and having written every hiragana or every katakana at least once. These events say which method you used, never what you drew or answered.</li>
-          <li><strong>First launch:</strong> starting and finishing the first-launch steps, skipping the "how it works" slides, and one event for each answer, sent once: your age range (for example "age_25_34"), your starting level, roughly how many kanji you already know, and your daily goal. They don't include your name, birth date or anything that identifies you directly.</li>
+          <li><strong>First launch:</strong> starting and finishing the first-launch steps and one event for each answer, sent once: how you heard about the app (for example "source_tiktok"), your age range (for example "age_25_34"), your starting level, roughly how many kanji you already know, and your daily goal; starting the free sample lesson, finishing each method in it and finishing it; and your answer to "Do you know hiragana?". They don't include your name, birth date or anything that identifies you directly.</li>
           <li><strong>Reminders:</strong> your answer to Android's notification permission, the "turn on reminders" screen being shown and your answer, and turning the reminder switch on or off.</li>
-          <li><strong>Purchases:</strong> opening the purchase page (yourself, or the app opening it after the first-launch steps or when you don't have an active plan, see section 6), starting, cancelling or failing a checkout, a completed purchase or free trial (with the plan), and restored purchases.</li>
+          <li><strong>Purchases:</strong> opening the purchase page (yourself, or the app opening it after the sample lesson or when you don't have an active plan, see section 6), starting, cancelling or failing a checkout, the reason you tap in "Couldn't finish?" after closing Google Play's payment window, a completed purchase or free trial (with the plan), a free trial or subscription that was cancelled or ended (seen when the app checks Google Play), tapping a plan offer on the Home card, and restored purchases.</li>
           <li><strong>Ads and streak:</strong> tapping a rewarded-ad button, the rewarded ad being shown and watched to the end, and the reward given (+1 freeze or a streak brought back).</li>
-          <li><strong>Other:</strong> the update pop-up, your answer and whether the update finished downloading and installing, the app asking Google Play to show its rating card (Google doesn't tell us whether it was shown or whether you rated), tapping "Rate I Love Kanji" in Settings, setting Lock Screen Kanji, and resetting your progress.</li>
+          <li><strong>Other:</strong> the update pop-up, your answer and whether the update finished downloading and installing, the app asking Google Play to show its rating card (Google doesn't tell us whether it was shown or whether you rated), tapping "Rate I Love Kanji" in Settings or the rating slide on Home, setting Lock Screen Kanji, opening the support chat (never what you write or send), and resetting your progress.</li>
         </ul>
         <p>
           Firebase also collects some things on its own, such as first open, sessions, time in the app, app updates
@@ -261,13 +283,14 @@
         <p>
           The app is used with a <strong>Monthly</strong> or <strong>Yearly</strong> subscription, each of which can start with a free trial
           (for example 3 days for Monthly and 7 days for Yearly, as Google Play offers them to you), or a one-time <strong>Lifetime</strong> purchase.
-          There is no free version: after the first-launch steps, and whenever you don't have an active plan, the app shows the purchase page.
+          There is no free version: after the first-launch steps and the free sample lesson, and whenever you don't have an active plan, the app shows the purchase page.
+          Monthly subscribers can switch to Yearly from the Home card or Settings → Change plan; Google Play starts Yearly at your next renewal.
           All payments go through
           <strong>Google Play Billing</strong>. Google handles the payment, and we never receive your card or bank details.
         </p>
         <p>
           Google Play tells the app which plan you have and gives it a signed receipt, which the app checks on your phone
-          and saves so paid levels work offline. Each time the app opens with an internet connection, it asks Google Play
+          and saves so the app keeps working offline (up to 7 days for a subscription). Each time the app opens with an internet connection, it asks Google Play
           whether your subscription is still active. Prices, sales and free trials shown in the app come from Google Play.
           Nothing is bought, and no free trial starts, without your confirmation in Google Play.
         </p>
@@ -296,7 +319,8 @@
         <h2 class="sec" id="not-collected"><span class="n">9.</span><span>What we don't collect</span></h2>
         <p>
           The app doesn't ask for an account, and it doesn't access your contacts, calls, text messages, microphone,
-          camera, precise location, or your photo gallery.
+          camera or precise location. It opens your photos only when you tap the picture button in the support chat
+          and allow photo access (section 2), and it never uploads a photo you didn't choose to send.
         </p>
 
         <h2 class="sec" id="how-we-use"><span class="n">10.</span><span>How we use information</span></h2>
@@ -308,7 +332,7 @@
           <li>to show the rewarded ads you choose to watch and give their rewards;</li>
           <li>to understand how the app is used and improve it;</li>
           <li>to find and fix bugs, misuse and security problems;</li>
-          <li>to answer your messages; and</li>
+          <li>to answer your messages, and to look at the pictures you send us so we can see the problem; and</li>
           <li>to follow the law.</li>
         </ul>
 
@@ -316,8 +340,8 @@
         <p>Where the law asks for a legal reason to use personal information (for example in the EU and UK), we rely on:</p>
         <ul>
           <li><strong>contract</strong>, to provide the app and anything you buy;</li>
-          <li><strong>legitimate interests</strong>, to understand how the app is used, fix problems and improve it, and to show the non-personalised rewarded ads you choose to watch, without overriding your rights;</li>
-          <li><strong>consent</strong>, for notifications and, where the law requires it, for personalised ads, which you can take back any time; and</li>
+          <li><strong>legitimate interests</strong>, to understand how the app is used, fix problems and improve it, to answer your support messages, and to show the non-personalised rewarded ads you choose to watch, without overriding your rights;</li>
+          <li><strong>consent</strong>, for notifications, for photo access in the support chat, and, where the law requires it, for personalised ads, which you can take back any time; and</li>
           <li><strong>legal obligations</strong>, when the law requires it.</li>
         </ul>
 
@@ -345,7 +369,7 @@
           <li><strong>Android backup:</strong> delete it or turn it off in your phone's backup settings or your Google account.</li>
           <li><strong>Analytics:</strong> event data linked to the app instance ID is kept by Firebase for the period set in our Firebase settings, never longer than 14 months; after that only totals without any ID remain. Uninstalling resets the app instance ID, and you can reset your Advertising ID in your phone's settings.</li>
           <li><strong>Ads:</strong> kept by Google AdMob under Google's own retention rules (see Google's links in section 5). If you never tap a rewarded ad, the app never starts AdMob.</li>
-          <li><strong>Support messages:</strong> kept as long as needed to answer you and keep a record of the conversation, then deleted. In the app, your chat stays on your phone until you clear the app's storage or uninstall it. Ask us any time to delete the messages on our side sooner.</li>
+          <li><strong>Support messages and pictures:</strong> our server deletes a conversation automatically 2 years after its last message, and we delete the support emails, with any pictures attached to them, within the same time. Pictures are never stored on the server. In the app, your chat and the pictures you sent stay on your phone until you clear the app's storage or uninstall it. Ask us any time to delete the messages and pictures on our side sooner.</li>
           <li><strong>Subscriptions:</strong> cancel any time in Google Play → Payments &amp; subscriptions, or in the app under Settings → Manage subscription.</li>
         </ul>
         <div class="note">
@@ -378,8 +402,9 @@
 
         <h2 class="sec" id="international"><span class="n">16.</span><span>International transfers</span></h2>
         <p>
-          Our service providers, mainly Google, may handle information in other countries than yours, including the United
-          States. Google protects these transfers with safeguards such as the EU Standard Contractual Clauses and the
+          Our service providers, mainly Google and Cloudflare, may handle information in other countries than yours, including the United
+          States. Cloudflare's network runs in many countries, so a support message may pass through a server near you.
+          These providers protect such transfers with safeguards such as the EU Standard Contractual Clauses and the
           EU-U.S. Data Privacy Framework.
         </p>
 
@@ -388,7 +413,7 @@
           The app isn't made for children under 13. It doesn't ask for a name, email or account, and we don't knowingly
           collect personal information from children under 13 (or the minimum age in your country). The first-launch age
           question only offers age ranges from 13 up. If you're a parent
-          and think your child sent us personal information, message us and we'll take care of it.
+          and think your child sent us personal information, including in the support chat or in a picture, message us and we'll delete it.
         </p>
 
         <h2 class="sec" id="other-sites"><span class="n">18.</span><span>Links to other sites</span></h2>
@@ -404,11 +429,11 @@
 
         <h2 class="sec" id="contact"><span class="n">20.</span><span>Contact us</span></h2>
         <p>
-          Have a question or a privacy request? In the app, tap Help in the bottom bar. On this website, tap the red chat button in the bottom corner, or email
+          Have a question or a privacy request? In the app, tap Help in the bottom bar (see section 2 for what the in-app chat sends). On this website, tap the red chat button in the bottom corner, or email
           <a href="mailto:support.artyomblack@gmail.com">support.artyomblack@gmail.com</a>.
         </p>
         <p>
-          Chat messages are delivered by <strong>FormSubmit</strong>, which forwards your email address and message to
+          Chat messages on this website are delivered by <strong>FormSubmit</strong>, which forwards your email address and message to
           support.artyomblack@gmail.com. FormSubmit says it keeps messages for up to 30 days; see
           <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">formsubmit.co</a>.
           We only use your email to reply and to keep a record of support and privacy conversations.
